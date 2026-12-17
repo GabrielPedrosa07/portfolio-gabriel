@@ -4,7 +4,6 @@ import {
   ArrowUpRight,
   Code2,
   Cpu,
-  ExternalLink,
   Github,
   Layers,
   Linkedin,
@@ -12,6 +11,8 @@ import {
   Terminal,
   X,
 } from 'lucide-react'
+import { CategoryPills } from './components/CategoryPills'
+import { DevlogSection } from './components/DevlogSection'
 import {
   CRAFT_PILLARS,
   DEVLOG_ENTRIES,
@@ -19,14 +20,6 @@ import {
   type PortfolioProject,
   type ProjectCategory,
 } from './data/portfolioData'
-
-const CATEGORIES: Array<'Todos' | ProjectCategory> = [
-  'Todos',
-  'Full-Stack',
-  'Desktop & IA',
-  'APIs & Automação',
-  'Design & Notas',
-]
 
 const ACCENT_STYLES: Record<PortfolioProject['accent'], { badge: string; dot: string; ring: string }> = {
   red: {
@@ -267,8 +260,8 @@ export default function App() {
 
         {/* Bento Showcase Grid */}
         <section id="projetos" className="py-16">
-          <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
-            <div>
+          <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
+            <div className="max-w-lg">
               <span className="font-mono text-xs uppercase tracking-[0.18em] text-cyan-300">
                 01 · Vitrine de Projetos
               </span>
@@ -277,25 +270,11 @@ export default function App() {
               </h2>
             </div>
 
-            <div className="flex flex-wrap gap-2">
-              {CATEGORIES.map((category) => {
-                const active = selectedCategory === category
-                return (
-                  <button
-                    key={category}
-                    type="button"
-                    onClick={() => setSelectedCategory(category)}
-                    className={`rounded-full border px-3.5 py-1.5 text-xs font-medium transition ${
-                      active
-                        ? 'border-white bg-white text-slate-950'
-                        : 'border-white/12 bg-white/[0.03] text-slate-300 hover:border-white/25 hover:text-white'
-                    }`}
-                  >
-                    {category}
-                  </button>
-                )
-              })}
-            </div>
+            <CategoryPills
+              selected={selectedCategory}
+              onSelect={setSelectedCategory}
+              ariaLabel="Filtrar projetos por categoria"
+            />
           </div>
 
           <div className="mt-10 grid gap-6 md:grid-cols-2">
@@ -359,54 +338,7 @@ export default function App() {
         </section>
 
         {/* Auto-Documented Devlog Section */}
-        <section id="diario" className="py-16">
-          <div className="flex flex-col justify-between gap-4 md:flex-row md:items-end">
-            <div>
-              <span className="font-mono text-xs uppercase tracking-[0.18em] text-rose-300">
-                02 · Diário de Evolução
-              </span>
-              <h2 className="mt-2 text-3xl font-bold tracking-tight text-white sm:text-4xl">
-                Registro vivo de entregas e estudos
-              </h2>
-            </div>
-            <p className="max-w-md text-sm text-slate-400">
-              Atualizado continuamente conforme novos recursos, testes, mini-projetos e notas técnicas são
-              documentados no GitHub.
-            </p>
-          </div>
-
-          <div className="mt-10 space-y-4">
-            {DEVLOG_ENTRIES.map((entry) => (
-              <div
-                key={`${entry.date}-${entry.title}`}
-                className="glass-panel flex flex-col justify-between gap-4 rounded-2xl p-5 transition hover:-translate-y-0.5 md:flex-row md:items-center"
-              >
-                <div className="space-y-1.5">
-                  <div className="flex flex-wrap items-center gap-2.5 font-mono text-xs">
-                    <span className="text-cyan-300">{entry.date}</span>
-                    <span className="text-slate-600">•</span>
-                    <span className="rounded-md border border-white/10 bg-white/[0.04] px-2 py-0.5 text-slate-200">
-                      {entry.project}
-                    </span>
-                    <span className="text-slate-400">{entry.category}</span>
-                  </div>
-                  <h3 className="text-lg font-semibold text-white">{entry.title}</h3>
-                  <p className="max-w-3xl text-sm leading-relaxed text-slate-300">{entry.summary}</p>
-                </div>
-
-                <a
-                  href={entry.linkUrl}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="inline-flex shrink-0 items-center gap-1.5 self-start rounded-full border border-white/12 bg-white/[0.04] px-4 py-2 text-xs font-medium text-slate-200 transition hover:border-cyan-400/40 hover:text-white md:self-center"
-                >
-                  {entry.linkLabel}
-                  <ExternalLink className="h-3.5 w-3.5" />
-                </a>
-              </div>
-            ))}
-          </div>
-        </section>
+        <DevlogSection entries={DEVLOG_ENTRIES} />
 
         {/* Craft Pillars / Stack Section */}
         <section id="stack" className="py-16">
