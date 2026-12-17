@@ -45,7 +45,7 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
     highlights: [
       'Design system escuro cinematográfico com cards de destaque, barra Em Alta e navegação responsiva.',
       'Hub de Comunidades com criação de servidores, canais padrão automáticos e deduplicação segura de slugs.',
-      'Suíte PHPUnit 12 com banco SQLite em memória cobrindo listagem, filtros, loja, moderação e rotas do Vértice.',
+      'FormRequests em PT-BR com trim automático e suíte PHPUnit 12 em SQLite cobrindo portal, loja, contato e Vértice (22 testes / 208 asserções).',
     ],
     stack: ['Laravel 13', 'PHP 8.5', 'Tailwind CSS v4', 'Vite 8', 'WebRTC', 'SQLite WAL', 'PHPUnit 12'],
     repoUrl: 'https://github.com/GabrielPedrosa07/nerdfluxo-showcase',
@@ -55,6 +55,7 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
       { src: './images/nerdfluxo-hub.png', caption: 'Hub Vértice — Comunidades ativas e criação de servidores' },
       { src: './images/nerdfluxo-posts.png', caption: 'Portal de Postagens — Busca, barra Em Alta e filtros por categoria' },
       { src: './images/nerdfluxo-loja.png', caption: 'Loja NerdFluxo — Vitrine em tema escuro com busca e ordenação' },
+      { src: './images/nerdfluxo-contato.png', caption: 'Canal de Contato — Layout em duas colunas, FormRequests em PT-BR e contador ao vivo' },
     ],
   },
   {
@@ -69,10 +70,11 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
       'Assistente desktop construído com Electron 41, Node.js/Express e JavaScript puro. Roda na bandeja do Windows com inicialização nativa, reconhecimento de fala offline em português, atalhos de voz, controle de mídia/Spotify e memória local persistente.',
     highlights: [
       'Orbe central vivo animado em Canvas 2D usando um motor compacto de Simplex Noise 3D em JS puro.',
+      'Wake word contínuo em segundo plano (System.Speech/PowerShell) separado da transcrição offline em PT-BR com Vosk (KaldiRecognizer).',
       'Arquitetura híbrida combinando roteador local de comandos rápidos com modelo Gemini para conversas abertas.',
       'Empacotamento desktop com instalador Windows NSIS e desempacotamento seguro de scripts nativos (asarUnpack).',
     ],
-    stack: ['Electron 41', 'Node.js', 'Express', 'Canvas 2D', 'Simplex Noise 3D', 'PowerShell', 'STT Offline'],
+    stack: ['Electron 41', 'Node.js', 'Express', 'Canvas 2D', 'Simplex Noise 3D', 'Vosk STT', 'PowerShell'],
     repoUrl: 'https://github.com/GabrielPedrosa07/jarvis-showcase',
     repoLabel: 'Ver vitrine no GitHub',
     screenshots: [
@@ -124,6 +126,26 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
 ]
 
 export const DEVLOG_ENTRIES: DevlogEntry[] = [
+  {
+    date: '2026-12-17',
+    project: 'J.A.R.V.I.S Desktop',
+    category: 'Desktop & IA',
+    title: 'Reconhecimento de fala offline em PT-BR (Vosk) e Wake Word em segundo plano',
+    summary:
+      'Arquitetura em duas etapas separando wake word contínuo em PowerShell (System.Speech com gramática restrita e fallback pt-BR/en-US) da transcrição local em Python com Vosk KaldiRecognizer e detecção de silêncio por energia RMS.',
+    linkUrl: 'https://github.com/GabrielPedrosa07/jarvis-showcase',
+    linkLabel: 'Ver vitrine',
+  },
+  {
+    date: '2026-12-17',
+    project: 'NerdFluxo 2.0 + Hub Vértice',
+    category: 'Full-Stack',
+    title: 'FormRequests em PT-BR, nova UI /contato e validação de respostas aninhadas',
+    summary:
+      'Extração das regras para StoreCommentRequest e StoreContactRequest com trim automático, nova página de contato em duas colunas com contador de caracteres e suíte CommentAndContactValidationTest (22 testes / 208 asserções).',
+    linkUrl: 'https://github.com/GabrielPedrosa07/nerdfluxo-showcase',
+    linkLabel: 'Ver vitrine',
+  },
   {
     date: '2026-12-16',
     project: 'Tech Notes & Design Lab',
