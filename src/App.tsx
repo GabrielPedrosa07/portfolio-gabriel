@@ -10,10 +10,12 @@ import {
   Sparkles,
   Terminal,
 } from 'lucide-react'
+import { ArchitectureSection } from './components/ArchitectureSection'
 import { CategoryPills } from './components/CategoryPills'
 import { DevlogSection } from './components/DevlogSection'
 import { ProjectModal } from './components/ProjectModal'
 import {
+  ARCHITECTURE_LAYERS,
   CRAFT_PILLARS,
   DEVLOG_ENTRIES,
   PORTFOLIO_PROJECTS,
@@ -86,6 +88,13 @@ export default function App() {
     setActiveProject(project)
   }
 
+  const openProjectById = (projectId: string) => {
+    const found = PORTFOLIO_PROJECTS.find((project) => project.id === projectId)
+    if (found) {
+      setActiveProject(found)
+    }
+  }
+
   return (
     <div className="relative min-h-screen bg-[#07090e] text-[#f4f6fb]">
       {/* Ambient background glow + subtle architectural grid */}
@@ -116,6 +125,9 @@ export default function App() {
             </a>
             <a href="#diario" className="transition hover:text-white">
               Diário Dev
+            </a>
+            <a href="#arquitetura" className="transition hover:text-white">
+              Arquitetura
             </a>
             <a href="#stack" className="transition hover:text-white">
               Stack &amp; Foco
@@ -339,11 +351,14 @@ export default function App() {
         {/* Auto-Documented Devlog Section */}
         <DevlogSection entries={DEVLOG_ENTRIES} />
 
+        {/* Interactive Architecture Comparison */}
+        <ArchitectureSection layers={ARCHITECTURE_LAYERS} onSelectProject={openProjectById} />
+
         {/* Craft Pillars / Stack Section */}
         <section id="stack" className="py-16">
           <div>
             <span className="font-mono text-xs uppercase tracking-[0.18em] text-emerald-300">
-              03 · Stack &amp; Foco Técnico
+              04 · Stack &amp; Foco Técnico
             </span>
             <h2 className="mt-2 text-3xl font-bold tracking-tight text-white sm:text-4xl">
               Áreas que venho explorando e construindo
