@@ -8,6 +8,16 @@
       content="Gabriel Pedrosa — Portfólio de engenharia de software, projetos full-stack, automações locais, integrações de APIs e estudos de design e IA."
     />
     <title>Gabriel Pedrosa — Engenharia, Projetos &amp; Laboratório Dev</title>
+    <script>
+      (function () {
+        try {
+          var saved = localStorage.getItem('gp-portfolio-theme');
+          if (saved === 'slate' || saved === 'obsidian') {
+            document.documentElement.setAttribute('data-theme', saved);
+          }
+        } catch (e) {}
+      })();
+    </script>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -15,7 +25,7 @@
       rel="stylesheet"
     />
   </head>
-  <body class="bg-[#07090e] text-[#f4f6fb] antialiased selection:bg-cyan-400/25 selection:text-cyan-200">
+  <body class="bg-[var(--bg-base)] text-[#f4f6fb] antialiased selection:bg-cyan-400/25 selection:text-cyan-200">
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>

@@ -103,7 +103,7 @@ function ComparisonCard({
           {spec.artifacts.map((artifact) => (
             <span
               key={artifact}
-              className="rounded-lg border border-white/[0.08] bg-[#07090e]/75 px-2.5 py-1 font-mono text-[11px] text-slate-300"
+              className="rounded-lg border border-white/[0.08] bg-[var(--bg-input)] px-2.5 py-1 font-mono text-[11px] text-slate-300"
             >
               {artifact}
             </span>

@@ -15,6 +15,11 @@ import { CategoryPills } from './components/CategoryPills'
 import { DevlogSection } from './components/DevlogSection'
 import { ProjectModal } from './components/ProjectModal'
 import {
+  THEME_STORAGE_KEY,
+  ThemeSwitcher,
+  type PortfolioTheme,
+} from './components/ThemeSwitcher'
+import {
   ARCHITECTURE_LAYERS,
   CRAFT_PILLARS,
   DEVLOG_ENTRIES,
@@ -50,6 +55,24 @@ export default function App() {
   const [selectedCategory, setSelectedCategory] = useState<'Todos' | ProjectCategory>('Todos')
   const [heroShowcaseIndex, setHeroShowcaseIndex] = useState(0)
   const [activeProject, setActiveProject] = useState<PortfolioProject | null>(null)
+  const [theme, setTheme] = useState<PortfolioTheme>(() => {
+    if (typeof window === 'undefined') return 'obsidian'
+    try {
+      const saved = window.localStorage.getItem(THEME_STORAGE_KEY)
+      return saved === 'slate' ? 'slate' : 'obsidian'
+    } catch {
+      return 'obsidian'
+    }
+  })
+
+  useEffect(() => {
+    document.documentElement.setAttribute('data-theme', theme)
+    try {
+      window.localStorage.setItem(THEME_STORAGE_KEY, theme)
+    } catch {
+      // Ignore storage quota / privacy mode errors
+    }
+  }, [theme])
 
   const heroSlides = [
     {
@@ -96,14 +119,20 @@ export default function App() {
   }
 
   return (
-    <div className="relative min-h-screen bg-[#07090e] text-[#f4f6fb]">
+    <div className="relative min-h-screen bg-[var(--bg-base)] text-[#f4f6fb] transition-colors duration-200">
       {/* Ambient background glow + subtle architectural grid */}
       <div className="pointer-events-none fixed inset-0 bg-grid-pattern opacity-70" />
-      <div className="pointer-events-none fixed -top-40 left-1/4 h-[520px] w-[520px] rounded-full bg-rose-600/12 blur-[140px]" />
-      <div className="pointer-events-none fixed top-1/3 right-[-120px] h-[520px] w-[520px] rounded-full bg-cyan-500/10 blur-[150px]" />
+      <div
+        className="pointer-events-none fixed -top-40 left-1/4 h-[520px] w-[520px] rounded-full blur-[140px] transition-colors duration-300"
+        style={{ backgroundColor: 'var(--glow-primary)' }}
+      />
+      <div
+        className="pointer-events-none fixed top-1/3 right-[-120px] h-[520px] w-[520px] rounded-full blur-[150px] transition-colors duration-300"
+        style={{ backgroundColor: 'var(--glow-secondary)' }}
+      />
 
       {/* Top Navigation */}
-      <header className="sticky top-0 z-40 border-b border-white/[0.06] bg-[#07090e]/75 backdrop-blur-xl">
+      <header className="sticky top-0 z-40 border-b border-white/[0.06] bg-[var(--bg-header)] backdrop-blur-xl transition-colors duration-200">
         <div className="mx-auto flex max-w-6xl items-center justify-between px-6 py-4">
           <a href="#topo" className="flex items-center gap-3 group">
             <span className="flex h-9 w-9 items-center justify-center rounded-xl border border-white/15 bg-white/[0.04] font-mono text-sm font-semibold text-cyan-300 transition group-hover:border-cyan-400/50">
@@ -135,6 +164,7 @@ export default function App() {
           </nav>
 
           <div className="flex items-center gap-2.5">
+            <ThemeSwitcher theme={theme} onChange={setTheme} />
             <a
               href="https://github.com/GabrielPedrosa07"
               target="_blank"
@@ -218,7 +248,7 @@ export default function App() {
                 <Sparkles className="h-3.5 w-3.5 text-cyan-300" />
               </div>
 
-              <div className="relative mt-3 aspect-[16/9] overflow-hidden rounded-2xl bg-[#05070b]">
+              <div className="relative mt-3 aspect-[16/9] overflow-hidden rounded-2xl bg-[var(--bg-stage)]">
                 <AnimatePresence mode="wait" initial={false}>
                   <motion.img
                     key={heroSlides[heroShowcaseIndex].image}
@@ -231,7 +261,10 @@ export default function App() {
                     className="h-full w-full object-cover"
                   />
                 </AnimatePresence>
-                <div className="pointer-events-none absolute inset-x-0 bottom-0 h-14 bg-gradient-to-t from-[#07090e]/70 to-transparent" />
+                <div
+                  className="pointer-events-none absolute inset-x-0 bottom-0 h-14"
+                  style={{ background: 'linear-gradient(to top, var(--bg-base), transparent)' }}
+                />
               </div>
 
               <div className="mt-3 grid grid-cols-3 gap-2">
@@ -297,7 +330,7 @@ export default function App() {
                   }}
                   className={`glass-panel group cursor-pointer overflow-hidden rounded-3xl p-5 transition duration-300 hover:-translate-y-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400/60 ${accent.ring}`}
                 >
-                  <div className="relative aspect-[16/9] overflow-hidden rounded-2xl border border-white/[0.07] bg-[#05070b]">
+                  <div className="relative aspect-[16/9] overflow-hidden rounded-2xl border border-white/[0.07] bg-[var(--bg-stage)]">
                     <img
                       src={project.screenshots[0].src}
                       alt={project.title}
@@ -312,7 +345,7 @@ export default function App() {
                       </span>
                     </div>
                     {project.screenshots.length > 1 && (
-                      <span className="absolute bottom-3 right-3 rounded-full border border-white/15 bg-[#07090e]/80 px-2.5 py-1 font-mono text-[11px] text-slate-200 backdrop-blur-md">
+                      <span className="absolute bottom-3 right-3 rounded-full border border-white/15 bg-[var(--bg-header)] px-2.5 py-1 font-mono text-[11px] text-slate-200 backdrop-blur-md">
                         +{project.screenshots.length} telas
                       </span>
                     )}
@@ -396,7 +429,7 @@ export default function App() {
       </main>
 
       {/* Footer */}
-      <footer className="relative z-10 mt-10 border-t border-white/[0.07] bg-[#06080c]/90">
+      <footer className="relative z-10 mt-10 border-t border-white/[0.07] bg-[var(--bg-footer)] transition-colors duration-200">
         <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-4 px-6 py-8 text-sm text-slate-400 sm:flex-row">
           <p>
             <span className="font-semibold text-slate-200">Gabriel Pedrosa</span> · Portfólio &amp; Laboratório

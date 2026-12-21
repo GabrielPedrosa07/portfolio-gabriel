@@ -77,7 +77,7 @@ export function DevlogSection({ entries }: DevlogSectionProps) {
               onChange={(event) => setQuery(event.target.value)}
               placeholder="Buscar por projeto, tema, data ou stack..."
               aria-label="Buscar registros no diário de evolução"
-              className="w-full rounded-xl border border-white/12 bg-[#07090e]/80 py-2.5 pl-10 pr-10 text-sm text-white placeholder:text-slate-500 transition focus:border-cyan-400/50 focus:outline-none focus:ring-2 focus:ring-cyan-400/20"
+              className="w-full rounded-xl border border-white/12 bg-[var(--bg-input)] py-2.5 pl-10 pr-10 text-sm text-white placeholder:text-slate-500 transition focus:border-cyan-400/50 focus:outline-none focus:ring-2 focus:ring-cyan-400/20"
             />
             {query && (
               <button

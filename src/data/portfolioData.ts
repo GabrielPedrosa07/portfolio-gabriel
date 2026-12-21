@@ -63,7 +63,8 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
     highlights: [
       'Design system escuro cinematográfico com cards de destaque, barra Em Alta e navegação responsiva.',
       'Hub de Comunidades com criação de servidores, canais padrão automáticos, Fórum de Dúvidas, Quizzes cronometrados e ranking de Karma.',
-      'FormRequests em PT-BR com trim automático e suítes Feature PHPUnit 12 em SQLite cobrindo portal, loja, contato e módulo acadêmico (21 testes / 256 asserções no AcademicEngagementTest).',
+      'Busca Global (/busca) e de comunidades (/comunidades/buscar) com filtros por tipo, estados vazios com categorias populares e acessibilidade semântica.',
+      'FormRequests em PT-BR com trim automático e suítes Feature PHPUnit 12 em SQLite cobrindo portal, loja, contato, busca e módulo acadêmico.',
     ],
     stack: ['Laravel 13', 'PHP 8.5', 'Tailwind CSS v4', 'Vite 8', 'WebRTC', 'SQLite WAL', 'PHPUnit 12'],
     repoUrl: 'https://github.com/GabrielPedrosa07/nerdfluxo-showcase',
@@ -72,6 +73,7 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
       { src: './images/nerdfluxo-home.png', caption: 'Tela inicial — Hero editorial, destaques e acesso ao Hub & Calls' },
       { src: './images/nerdfluxo-hub.png', caption: 'Hub Vértice — Comunidades ativas e criação de servidores' },
       { src: './images/nerdfluxo-forum.png', caption: 'Fórum & Karma — Dúvidas resolvidas, tags, insígnias e quizzes nas comunidades' },
+      { src: './images/nerdfluxo-busca.png', caption: 'Busca Global — Filtros por tipo, sugestões de tags, categorias populares e acessibilidade' },
       { src: './images/nerdfluxo-posts.png', caption: 'Portal de Postagens — Busca, barra Em Alta e filtros por categoria' },
       { src: './images/nerdfluxo-loja.png', caption: 'Loja NerdFluxo — Vitrine em tema escuro com busca e ordenação' },
       { src: './images/nerdfluxo-contato.png', caption: 'Canal de Contato — Layout em duas colunas, FormRequests em PT-BR e contador ao vivo' },
@@ -90,7 +92,7 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
     highlights: [
       'Orbe central vivo animado em Canvas 2D usando um motor compacto de Simplex Noise 3D em JS puro.',
       'Wake word contínuo em segundo plano (System.Speech/PowerShell) separado da transcrição offline em PT-BR com Vosk (KaldiRecognizer).',
-      'Arquitetura híbrida combinando roteador local de comandos rápidos com modelo Gemini para conversas abertas.',
+      'Instância única, bandeja do Windows (Tray) com inicialização --hidden, servidor Express sob demanda e bridge IPC com contextIsolation.',
       'Empacotamento desktop com instalador Windows NSIS e desempacotamento seguro de scripts nativos (asarUnpack).',
     ],
     stack: ['Electron 41', 'Node.js', 'Express', 'Canvas 2D', 'Simplex Noise 3D', 'Vosk STT', 'PowerShell'],
@@ -98,6 +100,7 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
     repoLabel: 'Ver vitrine no GitHub',
     screenshots: [
       { src: './images/jarvis-orb.png', caption: 'Interface futurista do J.A.R.V.I.S — grade holográfica e orbe reativo' },
+      { src: './images/jarvis-desktop-tray.png', caption: 'App Desktop Electron 41 — bandeja do sistema, modo --hidden e painel de conversa' },
     ],
   },
   {
@@ -145,6 +148,26 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
 ]
 
 export const DEVLOG_ENTRIES: DevlogEntry[] = [
+  {
+    date: '2026-12-21',
+    project: 'J.A.R.V.I.S Desktop',
+    category: 'Desktop & IA',
+    title: 'App Desktop nativo com Electron 41, bandeja do sistema e instalador NSIS',
+    summary:
+      'Empacotamento desktop com instância única (requestSingleInstanceLock), bandeja do Windows (Tray), inicialização discreta com --hidden, servidor Express embutido sob demanda, bridge IPC isolada e instalador NSIS com asarUnpack.',
+    linkUrl: 'https://github.com/GabrielPedrosa07/jarvis-showcase',
+    linkLabel: 'Ver vitrine',
+  },
+  {
+    date: '2026-12-21',
+    project: 'NerdFluxo 2.0 + Hub Vértice',
+    category: 'Full-Stack',
+    title: 'Busca Global (/busca), filtros por tipo, estados vazios e acessibilidade',
+    summary:
+      'Redesign da busca global e de comunidades com filtros Tudo/Artigos/Produtos, validação multi-byte no SearchController, cards de Categorias Populares no estado vazio, atributos ARIA semânticos e suíte GlobalSearchAndAccessibilityTest (21 testes / 221 asserções).',
+    linkUrl: 'https://github.com/GabrielPedrosa07/nerdfluxo-showcase',
+    linkLabel: 'Ver vitrine',
+  },
   {
     date: '2026-12-19',
     project: 'Tech Notes & Design Lab',

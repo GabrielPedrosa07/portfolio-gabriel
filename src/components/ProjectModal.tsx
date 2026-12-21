@@ -119,8 +119,8 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
             </div>
 
             {/* Lightbox Stage */}
-            <div className="mt-6 overflow-hidden rounded-2xl border border-white/10 bg-[#05070b]">
-              <div className="relative aspect-[16/9] w-full overflow-hidden bg-[#05070b]">
+            <div className="mt-6 overflow-hidden rounded-2xl border border-white/10 bg-[var(--bg-stage)]">
+              <div className="relative aspect-[16/9] w-full overflow-hidden bg-[var(--bg-stage)]">
                 <AnimatePresence mode="wait" initial={false} custom={direction}>
                   <motion.img
                     key={activeShot.src}
@@ -141,7 +141,7 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
                       type="button"
                       onClick={handlePrev}
                       aria-label="Print anterior"
-                      className="absolute left-3 top-1/2 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full border border-white/15 bg-[#07090e]/75 text-slate-200 backdrop-blur-md transition hover:scale-105 hover:border-cyan-400/50 hover:bg-[#07090e]/95 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400/70"
+                      className="absolute left-3 top-1/2 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full border border-white/15 bg-[var(--bg-header)] text-slate-200 backdrop-blur-md transition hover:scale-105 hover:border-cyan-400/50 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400/70"
                     >
                       <ChevronLeft className="h-5 w-5" />
                     </button>
@@ -149,7 +149,7 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
                       type="button"
                       onClick={handleNext}
                       aria-label="Próximo print"
-                      className="absolute right-3 top-1/2 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full border border-white/15 bg-[#07090e]/75 text-slate-200 backdrop-blur-md transition hover:scale-105 hover:border-cyan-400/50 hover:bg-[#07090e]/95 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400/70"
+                      className="absolute right-3 top-1/2 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full border border-white/15 bg-[var(--bg-header)] text-slate-200 backdrop-blur-md transition hover:scale-105 hover:border-cyan-400/50 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400/70"
                     >
                       <ChevronRight className="h-5 w-5" />
                     </button>
@@ -157,7 +157,7 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
                 )}
               </div>
 
-              <div className="flex flex-wrap items-center justify-between gap-3 border-t border-white/[0.07] bg-[#07090e]/60 px-4 py-2.5 text-xs">
+              <div className="flex flex-wrap items-center justify-between gap-3 border-t border-white/[0.07] bg-[var(--bg-input)] px-4 py-2.5 text-xs">
                 <span className="text-slate-300">{activeShot.caption}</span>
                 {totalShots > 1 && (
                   <div className="flex items-center gap-2.5 font-mono text-[11px] text-slate-400">
@@ -187,7 +187,7 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
                       aria-selected={isActive}
                       aria-label={`Ver tela ${idx + 1}: ${shot.caption}`}
                       onClick={() => goToShot(idx)}
-                      className={`group relative w-28 shrink-0 overflow-hidden rounded-xl border bg-[#05070b] text-left transition sm:w-32 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400/70 ${
+                      className={`group relative w-28 shrink-0 overflow-hidden rounded-xl border bg-[var(--bg-stage)] text-left transition sm:w-32 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400/70 ${
                         isActive
                           ? 'border-cyan-400/80 ring-2 ring-cyan-400/25 opacity-100'
                           : 'border-white/10 opacity-60 hover:border-white/25 hover:opacity-95'
@@ -202,7 +202,7 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
                         className={`absolute bottom-1.5 right-1.5 rounded-md px-1.5 py-0.5 font-mono text-[10px] font-semibold backdrop-blur-md ${
                           isActive
                             ? 'bg-cyan-400/90 text-slate-950'
-                            : 'border border-white/15 bg-[#07090e]/85 text-slate-200'
+                            : 'border border-white/15 bg-[var(--bg-header)] text-slate-200'
                         }`}
                       >
                         {String(idx + 1).padStart(2, '0')}
