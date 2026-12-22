@@ -13,12 +13,18 @@ import {
 import { ArchitectureSection } from './components/ArchitectureSection'
 import { CategoryPills } from './components/CategoryPills'
 import { DevlogSection } from './components/DevlogSection'
+import {
+  NavbarSectionLinks,
+  ReadingProgressBar,
+  type NavSectionItem,
+} from './components/NavigationChrome'
 import { ProjectModal } from './components/ProjectModal'
 import {
   THEME_STORAGE_KEY,
   ThemeSwitcher,
   type PortfolioTheme,
 } from './components/ThemeSwitcher'
+import { useActiveSection } from './hooks/useActiveSection'
 import {
   ARCHITECTURE_LAYERS,
   CRAFT_PILLARS,
@@ -27,6 +33,15 @@ import {
   type PortfolioProject,
   type ProjectCategory,
 } from './data/portfolioData'
+
+const NAV_SECTIONS: readonly NavSectionItem[] = [
+  { id: 'projetos', label: 'Projetos' },
+  { id: 'diario', label: 'Diário Dev' },
+  { id: 'arquitetura', label: 'Arquitetura' },
+  { id: 'stack', label: 'Stack & Foco' },
+]
+
+const NAV_SECTION_IDS: readonly string[] = NAV_SECTIONS.map((section) => section.id)
 
 const ACCENT_STYLES: Record<PortfolioProject['accent'], { badge: string; dot: string; ring: string }> = {
   red: {
@@ -55,6 +70,7 @@ export default function App() {
   const [selectedCategory, setSelectedCategory] = useState<'Todos' | ProjectCategory>('Todos')
   const [heroShowcaseIndex, setHeroShowcaseIndex] = useState(0)
   const [activeProject, setActiveProject] = useState<PortfolioProject | null>(null)
+  const [activeSection, setActiveSection] = useActiveSection(NAV_SECTION_IDS)
   const [theme, setTheme] = useState<PortfolioTheme>(() => {
     if (typeof window === 'undefined') return 'obsidian'
     try {
@@ -133,8 +149,13 @@ export default function App() {
 
       {/* Top Navigation */}
       <header className="sticky top-0 z-40 border-b border-white/[0.06] bg-[var(--bg-header)] backdrop-blur-xl transition-colors duration-200">
+        <ReadingProgressBar />
         <div className="mx-auto flex max-w-6xl items-center justify-between px-6 py-4">
-          <a href="#topo" className="flex items-center gap-3 group">
+          <a
+            href="#topo"
+            onClick={() => setActiveSection(null)}
+            className="flex items-center gap-3 group"
+          >
             <span className="flex h-9 w-9 items-center justify-center rounded-xl border border-white/15 bg-white/[0.04] font-mono text-sm font-semibold text-cyan-300 transition group-hover:border-cyan-400/50">
               GP
             </span>
@@ -148,20 +169,11 @@ export default function App() {
             </div>
           </a>
 
-          <nav className="hidden items-center gap-7 text-sm text-slate-300 md:flex">
-            <a href="#projetos" className="transition hover:text-white">
-              Projetos
-            </a>
-            <a href="#diario" className="transition hover:text-white">
-              Diário Dev
-            </a>
-            <a href="#arquitetura" className="transition hover:text-white">
-              Arquitetura
-            </a>
-            <a href="#stack" className="transition hover:text-white">
-              Stack &amp; Foco
-            </a>
-          </nav>
+          <NavbarSectionLinks
+            items={NAV_SECTIONS}
+            activeId={activeSection}
+            onSelect={setActiveSection}
+          />
 
           <div className="flex items-center gap-2.5">
             <ThemeSwitcher theme={theme} onChange={setTheme} />
@@ -294,7 +306,7 @@ export default function App() {
         </section>
 
         {/* Bento Showcase Grid */}
-        <section id="projetos" className="py-16">
+        <section id="projetos" className="scroll-mt-24 py-16">
           <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
             <div className="max-w-lg">
               <span className="font-mono text-xs uppercase tracking-[0.18em] text-cyan-300">
@@ -388,7 +400,7 @@ export default function App() {
         <ArchitectureSection layers={ARCHITECTURE_LAYERS} onSelectProject={openProjectById} />
 
         {/* Craft Pillars / Stack Section */}
-        <section id="stack" className="py-16">
+        <section id="stack" className="scroll-mt-24 py-16">
           <div>
             <span className="font-mono text-xs uppercase tracking-[0.18em] text-emerald-300">
               04 · Stack &amp; Foco Técnico

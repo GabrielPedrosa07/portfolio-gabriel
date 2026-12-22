@@ -64,13 +64,15 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
       'Design system escuro cinematográfico com cards de destaque, barra Em Alta e navegação responsiva.',
       'Hub de Comunidades com criação de servidores, canais padrão automáticos, Fórum de Dúvidas, Quizzes cronometrados e ranking de Karma.',
       'Busca Global (/busca) e de comunidades (/comunidades/buscar) com filtros por tipo, estados vazios com categorias populares e acessibilidade semântica.',
-      'FormRequests em PT-BR com trim automático e suítes Feature PHPUnit 12 em SQLite cobrindo portal, loja, contato, busca e módulo acadêmico.',
+      'Diagnóstico de saúde do sistema unificado via SystemHealthInspector para o comando CLI nerdfluxo:health (--json/--strict) e card no Painel /admin.',
+      'FormRequests em PT-BR com trim automático e suítes Feature PHPUnit 12 em SQLite cobrindo portal, loja, contato, busca, saúde e módulo acadêmico.',
     ],
     stack: ['Laravel 13', 'PHP 8.5', 'Tailwind CSS v4', 'Vite 8', 'WebRTC', 'SQLite WAL', 'PHPUnit 12'],
     repoUrl: 'https://github.com/GabrielPedrosa07/nerdfluxo-showcase',
     repoLabel: 'Ver vitrine no GitHub',
     screenshots: [
       { src: './images/nerdfluxo-home.png', caption: 'Tela inicial — Hero editorial, destaques e acesso ao Hub & Calls' },
+      { src: './images/nerdfluxo-health.png', caption: 'Painel Admin — Card Diagnóstico do Sistema com SQLite WAL, migrations e storage' },
       { src: './images/nerdfluxo-hub.png', caption: 'Hub Vértice — Comunidades ativas e criação de servidores' },
       { src: './images/nerdfluxo-forum.png', caption: 'Fórum & Karma — Dúvidas resolvidas, tags, insígnias e quizzes nas comunidades' },
       { src: './images/nerdfluxo-busca.png', caption: 'Busca Global — Filtros por tipo, sugestões de tags, categorias populares e acessibilidade' },
@@ -113,14 +115,15 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
     summary:
       'Coleção pública de ferramentas pequenas e bem testadas em Python e Node.js focadas em integração de APIs, validação de contratos JSON em webhooks (padrões comuns em delivery e marketplaces) e automações assistidas por agentes de IA.',
     highlights: [
+      'Pre-Commit Reviewer em Python 3.13 (stdlib) com workbench HTML/JS para inspecionar git diff --staged, detectar credenciais hardcoded, logs esquecidos e falta de testes.',
       'Webhook Contract Studio em Python 3.13 validando payloads aninhados, tipagem estrita e versionamento de APIs.',
-      'Testes automatizados cobrindo pegadinhas reais como booleanos passando por inteiros em JSON/Python.',
-      'Fluxos reproduzíveis combinando Claude, ChatGPT e Antigravity para gerar fixtures, casos de borda e documentação.',
+      'Testes automatizados cobrindo casos de borda reais (como booleanos passando por inteiros em JSON/Python) e saída JSON para revisão assistida por IA.',
     ],
-    stack: ['Python 3.13', 'Node.js', 'JSON Schemas', 'Webhooks', 'unittest', 'Agentes de IA'],
+    stack: ['Python 3.13', 'Node.js', 'JSON Schemas', 'Webhooks', 'Git Diff', 'unittest'],
     repoUrl: 'https://github.com/GabrielPedrosa07/ai-dev-workflows',
     repoLabel: 'Explorar workflows',
     screenshots: [
+      { src: './images/pre-commit-reviewer.png', caption: 'Pre-Commit Reviewer — inspeção local de git diff --staged com checklist e risk score' },
       { src: './images/webhook-contract-studio.png', caption: 'Webhook Contract Studio — validação de contratos JSON e webhooks' },
     ],
   },
@@ -148,6 +151,26 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
 ]
 
 export const DEVLOG_ENTRIES: DevlogEntry[] = [
+  {
+    date: '2026-12-22',
+    project: 'AI Dev Workflows',
+    category: 'APIs & Automação',
+    title: 'Pre-Commit Reviewer — inspeção local de git diff --staged em Python 3.13',
+    summary:
+      'Micro-agente local (stdlib) com workbench HTML/JS em dark mode para analisar diffs em stage, detectar segredos hardcoded, logs/breakpoints, conflitos Git e mudanças sem testes, gerando checklist pré-commit e JSON (6/6 testes unitários).',
+    linkUrl: 'https://github.com/GabrielPedrosa07/ai-dev-workflows/tree/main/pre-commit-reviewer',
+    linkLabel: 'Ver código',
+  },
+  {
+    date: '2026-12-22',
+    project: 'NerdFluxo 2.0 + Hub Vértice',
+    category: 'Full-Stack',
+    title: 'Comando nerdfluxo:health, serviço SystemHealthInspector e Diagnóstico no /admin',
+    summary:
+      'Inspeção centralizada de infraestrutura via SystemHealthInspector compartilhada entre o comando php artisan nerdfluxo:health (--json/--strict) e o Painel Admin (/admin), validando SQLite WAL, migrations, storage e runtime (21 testes / 191 asserções).',
+    linkUrl: 'https://github.com/GabrielPedrosa07/nerdfluxo-showcase',
+    linkLabel: 'Ver vitrine',
+  },
   {
     date: '2026-12-21',
     project: 'J.A.R.V.I.S Desktop',

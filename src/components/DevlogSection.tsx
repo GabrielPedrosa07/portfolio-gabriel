@@ -49,7 +49,7 @@ export function DevlogSection({ entries }: DevlogSectionProps) {
   }
 
   return (
-    <section id="diario" className="py-16">
+    <section id="diario" className="scroll-mt-24 py-16">
       <div className="flex flex-col justify-between gap-4 md:flex-row md:items-end">
         <div>
           <span className="font-mono text-xs uppercase tracking-[0.18em] text-rose-300">

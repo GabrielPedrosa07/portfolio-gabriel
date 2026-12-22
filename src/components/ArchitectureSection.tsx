@@ -139,7 +139,7 @@ export function ArchitectureSection({ layers, onSelectProject }: ArchitectureSec
   if (!activeLayer) return null
 
   return (
-    <section id="arquitetura" className="py-16">
+    <section id="arquitetura" className="scroll-mt-24 py-16">
       <div className="flex flex-col justify-between gap-4 md:flex-row md:items-end">
         <div>
           <span className="font-mono text-xs uppercase tracking-[0.18em] text-cyan-300">
