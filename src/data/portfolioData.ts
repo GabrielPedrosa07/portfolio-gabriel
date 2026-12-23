@@ -65,6 +65,7 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
       'Hub de Comunidades com criação de servidores, canais padrão automáticos, Fórum de Dúvidas, Quizzes cronometrados e ranking de Karma.',
       'Busca Global (/busca) e de comunidades (/comunidades/buscar) com filtros por tipo, estados vazios com categorias populares e acessibilidade semântica.',
       'Diagnóstico de saúde do sistema unificado via SystemHealthInspector para o comando CLI nerdfluxo:health (--json/--strict) e card no Painel /admin.',
+      'Ferramentas colaborativas no Vértice (Live Code, SQL Playground isolado e Lousa Digital) com deep-link ?tab= e suíte StudyToolsTest (22 testes / 255 asserções).',
       'FormRequests em PT-BR com trim automático e suítes Feature PHPUnit 12 em SQLite cobrindo portal, loja, contato, busca, saúde e módulo acadêmico.',
     ],
     stack: ['Laravel 13', 'PHP 8.5', 'Tailwind CSS v4', 'Vite 8', 'WebRTC', 'SQLite WAL', 'PHPUnit 12'],
@@ -72,6 +73,7 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
     repoLabel: 'Ver vitrine no GitHub',
     screenshots: [
       { src: './images/nerdfluxo-home.png', caption: 'Tela inicial — Hero editorial, destaques e acesso ao Hub & Calls' },
+      { src: './images/nerdfluxo-study-tools.png', caption: 'Ferramentas Colaborativas — SQL Playground interativo, Live Code e Lousa Digital com deep-link ?tab=' },
       { src: './images/nerdfluxo-health.png', caption: 'Painel Admin — Card Diagnóstico do Sistema com SQLite WAL, migrations e storage' },
       { src: './images/nerdfluxo-hub.png', caption: 'Hub Vértice — Comunidades ativas e criação de servidores' },
       { src: './images/nerdfluxo-forum.png', caption: 'Fórum & Karma — Dúvidas resolvidas, tags, insígnias e quizzes nas comunidades' },
@@ -137,6 +139,7 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
     summary:
       'Base pública de anotações técnicas e resumos visuais acompanhando a evolução de modelos multimodais (como Seedance, Claude e ChatGPT), prototipação direta em código, design systems e o uso de IA na engenharia de software e engenharia reversa.',
     highlights: [
+      'Protótipo interativo em HTML/CSS/Tailwind comparando wireframe e UI final com inspetor de tokens e estados reativos.',
       'Análise prática da família Seedance (vídeo + áudio + referências visuais) no fluxo de direção e motion.',
       'Boas práticas para manter identidade visual com tokens CSS/Tailwind ao prototipar interfaces com IA.',
       'Estudos sobre agentes navegando grafos de chamadas e xrefs via MCP em engenharia reversa (GhidraMCP e IDA MCP Server).',
@@ -145,12 +148,33 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
     repoUrl: 'https://github.com/GabrielPedrosa07/tech-notes-visuals',
     repoLabel: 'Ler notas técnicas',
     screenshots: [
+      { src: './images/prototipacao-codigo-ia.png', caption: 'Protótipo Interativo — Inspetor de tokens CSS, estados da UI e snippet Tailwind em código' },
       { src: './images/seedance-design.png', caption: 'Estudo visual — Seedance, Claude e ChatGPT no fluxo de design atual' },
     ],
   },
 ]
 
 export const DEVLOG_ENTRIES: DevlogEntry[] = [
+  {
+    date: '2026-12-23',
+    project: 'Tech Notes & Design Lab',
+    category: 'Design & Notas',
+    title: 'Prototipação de interfaces direto em código com Claude e ChatGPT',
+    summary:
+      'Nota técnica e protótipo interativo em HTML/CSS com tokens CSS, alternância entre wireframe e interface final, simulação de estados de pagamento e comparação de viewport (1280px vs 390px).',
+    linkUrl: 'https://github.com/GabrielPedrosa07/tech-notes-visuals/blob/main/notas/2026-12-23-prototipacao-codigo-claude-chatgpt.md',
+    linkLabel: 'Ver nota no GitHub',
+  },
+  {
+    date: '2026-12-23',
+    project: 'NerdFluxo 2.0 + Hub Vértice',
+    category: 'Full-Stack',
+    title: 'Ferramentas colaborativas no Vértice: Live Code, SQL Playground e Lousa Digital',
+    summary:
+      'Hardening em StudyToolsController, LiveCode, SqlPlayground e Whiteboard com bloqueio de múltiplas instruções SQL e path traversal, deep-links ?tab=, substituição de diálogos nativos e suíte StudyToolsTest (22 testes / 255 asserções).',
+    linkUrl: 'https://github.com/GabrielPedrosa07/nerdfluxo-showcase',
+    linkLabel: 'Ver vitrine',
+  },
   {
     date: '2026-12-22',
     project: 'AI Dev Workflows',

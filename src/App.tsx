@@ -12,6 +12,7 @@ import {
 } from 'lucide-react'
 import { ArchitectureSection } from './components/ArchitectureSection'
 import { CategoryPills } from './components/CategoryPills'
+import { CommandPalette, CommandPaletteTrigger } from './components/CommandPalette'
 import { DevlogSection } from './components/DevlogSection'
 import {
   NavbarSectionLinks,
@@ -70,6 +71,7 @@ export default function App() {
   const [selectedCategory, setSelectedCategory] = useState<'Todos' | ProjectCategory>('Todos')
   const [heroShowcaseIndex, setHeroShowcaseIndex] = useState(0)
   const [activeProject, setActiveProject] = useState<PortfolioProject | null>(null)
+  const [isCommandPaletteOpen, setIsCommandPaletteOpen] = useState(false)
   const [activeSection, setActiveSection] = useActiveSection(NAV_SECTION_IDS)
   const [theme, setTheme] = useState<PortfolioTheme>(() => {
     if (typeof window === 'undefined') return 'obsidian'
@@ -89,6 +91,36 @@ export default function App() {
       // Ignore storage quota / privacy mode errors
     }
   }, [theme])
+
+  useEffect(() => {
+    const onGlobalKeyDown = (event: KeyboardEvent) => {
+      if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === 'k') {
+        event.preventDefault()
+        setActiveProject(null)
+        setIsCommandPaletteOpen((prev) => !prev)
+      }
+    }
+
+    window.addEventListener('keydown', onGlobalKeyDown)
+    return () => window.removeEventListener('keydown', onGlobalKeyDown)
+  }, [])
+
+  const openCommandPalette = () => {
+    setActiveProject(null)
+    setIsCommandPaletteOpen(true)
+  }
+
+  const navigateToSection = (sectionId: string) => {
+    setActiveSection(sectionId === 'topo' ? null : sectionId)
+    const target = document.getElementById(sectionId)
+    if (target) {
+      target.scrollIntoView({ behavior: 'smooth', block: 'start' })
+    }
+  }
+
+  const toggleTheme = () => {
+    setTheme((prev) => (prev === 'obsidian' ? 'slate' : 'obsidian'))
+  }
 
   const heroSlides = [
     {
@@ -176,6 +208,7 @@ export default function App() {
           />
 
           <div className="flex items-center gap-2.5">
+            <CommandPaletteTrigger onClick={openCommandPalette} />
             <ThemeSwitcher theme={theme} onChange={setTheme} />
             <a
               href="https://github.com/GabrielPedrosa07"
@@ -472,6 +505,19 @@ export default function App() {
 
       {/* Case Study Detail Modal */}
       <ProjectModal project={activeProject} onClose={() => setActiveProject(null)} />
+
+      {/* Quick Command Palette (Ctrl+K) */}
+      <CommandPalette
+        open={isCommandPaletteOpen}
+        onClose={() => setIsCommandPaletteOpen(false)}
+        projects={PORTFOLIO_PROJECTS}
+        sections={NAV_SECTIONS}
+        theme={theme}
+        githubUrl="https://github.com/GabrielPedrosa07"
+        onSelectProject={openProjectModal}
+        onNavigateSection={navigateToSection}
+        onToggleTheme={toggleTheme}
+      />
     </div>
   )
 }
