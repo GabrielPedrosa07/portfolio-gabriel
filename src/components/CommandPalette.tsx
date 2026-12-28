@@ -43,11 +43,11 @@ export function CommandPaletteTrigger({ onClick }: CommandPaletteTriggerProps) {
       type="button"
       onClick={onClick}
       aria-label="Abrir busca rápida e comandos (Ctrl+K)"
-      className="inline-flex items-center gap-2 rounded-full border border-white/12 bg-white/[0.04] px-3 py-1.5 text-xs font-medium text-slate-300 backdrop-blur-md transition hover:border-cyan-400/40 hover:bg-white/[0.08] hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400/60"
+      className="inline-flex shrink-0 items-center gap-2 whitespace-nowrap rounded-full border border-white/12 bg-white/[0.04] px-3 py-1.5 text-xs font-medium text-slate-300 backdrop-blur-md transition hover:border-cyan-400/40 hover:bg-white/[0.08] hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400/60"
     >
-      <Search className="h-3.5 w-3.5 text-cyan-300" aria-hidden="true" />
+      <Search className="h-3.5 w-3.5 shrink-0 text-cyan-300" aria-hidden="true" />
       <span className="hidden sm:inline">Buscar</span>
-      <kbd className="hidden rounded-md border border-white/12 bg-white/[0.05] px-1.5 py-0.5 font-mono text-[10px] text-slate-400 lg:inline-block">
+      <kbd className="hidden whitespace-nowrap rounded-md border border-white/12 bg-white/[0.05] px-1.5 py-0.5 font-mono text-[10px] text-slate-400 lg:inline-block">
         {shortcutLabel}
       </kbd>
     </button>

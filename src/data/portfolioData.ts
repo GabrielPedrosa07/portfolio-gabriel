@@ -61,20 +61,23 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
     summary:
       'Plataforma full-stack construída em Laravel 13, PHP 8.5, Tailwind CSS v4 e Vite 8. Une portal de artigos, reviews, vitrine de loja e o ecossistema Vértice com servidores próprios, chat em tempo real, chamadas P2P WebRTC, editor de código colaborativo, SQL Playground e quizzes.',
     highlights: [
-      'Design system escuro cinematográfico com cards de destaque, barra Em Alta e navegação responsiva.',
+      'Design system escuro cinematográfico com cards de destaque, barra Em Alta e Categorias Populares em cache via PortalCacheService.',
       'Hub de Comunidades com criação de servidores, canais padrão automáticos, Fórum de Dúvidas, Quizzes cronometrados e ranking de Karma.',
       'Busca Global (/busca) e de comunidades (/comunidades/buscar) com filtros por tipo, estados vazios com categorias populares e acessibilidade semântica.',
-      'Diagnóstico de saúde do sistema unificado via SystemHealthInspector para o comando CLI nerdfluxo:health (--json/--strict) e card no Painel /admin.',
-      'Ferramentas colaborativas no Vértice (Live Code, SQL Playground isolado e Lousa Digital) com deep-link ?tab= e suíte StudyToolsTest (22 testes / 255 asserções).',
-      'FormRequests em PT-BR com trim automático e suítes Feature PHPUnit 12 em SQLite cobrindo portal, loja, contato, busca, saúde e módulo acadêmico.',
+      'Painel /admin com card Diagnóstico do Sistema (SystemHealthInspector / nerdfluxo:health), fila de Moderação & Comentários Recentes e proteção IsAdmin.',
+      'Ferramentas colaborativas no Vértice (Live Code, SQL Playground isolado e Lousa Digital) com deep-link ?tab= e experiência de leitura com Post::wordCount() e barra fixa.',
+      'FormRequests em PT-BR com trim automático e suítes Feature PHPUnit 12 em SQLite cobrindo portal, loja, contato, busca, saúde, leitura, cache e /admin.',
     ],
     stack: ['Laravel 13', 'PHP 8.5', 'Tailwind CSS v4', 'Vite 8', 'WebRTC', 'SQLite WAL', 'PHPUnit 12'],
     repoUrl: 'https://github.com/GabrielPedrosa07/nerdfluxo-showcase',
     repoLabel: 'Ver vitrine no GitHub',
     screenshots: [
       { src: './images/nerdfluxo-home.png', caption: 'Tela inicial — Hero editorial, destaques e acesso ao Hub & Calls' },
+      { src: './images/nerdfluxo-admin-moderation.png', caption: 'Painel Admin — Segurança IsAdmin, gráfico por categoria e Moderação & Comentários Recentes' },
+      { src: './images/nerdfluxo-reading-progress.png', caption: 'Leitura de Artigo — Pílula com tempo estimado, contagem de palavras UTF-8 e barra de progresso' },
+      { src: './images/nerdfluxo-home-cache.png', caption: 'Home & Cache — Barra de Categorias Populares alimentada pelo PortalCacheService' },
       { src: './images/nerdfluxo-study-tools.png', caption: 'Ferramentas Colaborativas — SQL Playground interativo, Live Code e Lousa Digital com deep-link ?tab=' },
-      { src: './images/nerdfluxo-health.png', caption: 'Painel Admin — Card Diagnóstico do Sistema com SQLite WAL, migrations e storage' },
+      { src: './images/nerdfluxo-health.png', caption: 'Diagnóstico do Sistema — SQLite WAL, migrations e storage no /admin' },
       { src: './images/nerdfluxo-hub.png', caption: 'Hub Vértice — Comunidades ativas e criação de servidores' },
       { src: './images/nerdfluxo-forum.png', caption: 'Fórum & Karma — Dúvidas resolvidas, tags, insígnias e quizzes nas comunidades' },
       { src: './images/nerdfluxo-busca.png', caption: 'Busca Global — Filtros por tipo, sugestões de tags, categorias populares e acessibilidade' },
@@ -95,15 +98,16 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
       'Assistente desktop construído com Electron 41, Node.js/Express e JavaScript puro. Roda na bandeja do Windows com inicialização nativa, reconhecimento de fala offline em português, atalhos de voz, controle de mídia/Spotify e memória local persistente.',
     highlights: [
       'Orbe central vivo animado em Canvas 2D usando um motor compacto de Simplex Noise 3D em JS puro.',
+      'Roteador local de comandos com normalização NFD, aliases fonéticos em PT-BR, resolução de múltiplos apps na mesma frase e fallback em dois níveis (/api/resolve antes da LLM).',
       'Wake word contínuo em segundo plano (System.Speech/PowerShell) separado da transcrição offline em PT-BR com Vosk (KaldiRecognizer).',
-      'Instância única, bandeja do Windows (Tray) com inicialização --hidden, servidor Express sob demanda e bridge IPC com contextIsolation.',
-      'Empacotamento desktop com instalador Windows NSIS e desempacotamento seguro de scripts nativos (asarUnpack).',
+      'Controle nativo de mídia do Windows (keybd_event + WinRT media-session.ps1), automação local do Spotify, bandeja do sistema (Tray) e instalador NSIS.',
     ],
     stack: ['Electron 41', 'Node.js', 'Express', 'Canvas 2D', 'Simplex Noise 3D', 'Vosk STT', 'PowerShell'],
     repoUrl: 'https://github.com/GabrielPedrosa07/jarvis-showcase',
     repoLabel: 'Ver vitrine no GitHub',
     screenshots: [
       { src: './images/jarvis-orb.png', caption: 'Interface futurista do J.A.R.V.I.S — grade holográfica e orbe reativo' },
+      { src: './images/jarvis-command-router.png', caption: 'Roteador de Comandos Locais — aliases fonéticos em PT-BR, Levenshtein e fallback /api/resolve' },
       { src: './images/jarvis-desktop-tray.png', caption: 'App Desktop Electron 41 — bandeja do sistema, modo --hidden e painel de conversa' },
     ],
   },
@@ -117,14 +121,16 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
     summary:
       'Coleção pública de ferramentas pequenas e bem testadas em Python e Node.js focadas em integração de APIs, validação de contratos JSON em webhooks (padrões comuns em delivery e marketplaces) e automações assistidas por agentes de IA.',
     highlights: [
+      'Webhook Idempotency Lab em Node.js 22 (zero dependências) com Idempotency-Key, hash SHA-256 canônico, bloqueio 422 PAYLOAD_MISMATCH e RetryQueue com backoff exponencial + DLQ.',
       'Pre-Commit Reviewer em Python 3.13 (stdlib) com workbench HTML/JS para inspecionar git diff --staged, detectar credenciais hardcoded, logs esquecidos e falta de testes.',
       'Webhook Contract Studio em Python 3.13 validando payloads aninhados, tipagem estrita e versionamento de APIs.',
-      'Testes automatizados cobrindo casos de borda reais (como booleanos passando por inteiros em JSON/Python) e saída JSON para revisão assistida por IA.',
+      'Suítes unitárias nativas (unittest em Python e node --test em Node.js) cobrindo casos de borda reais sem depender de pacotes externos.',
     ],
-    stack: ['Python 3.13', 'Node.js', 'JSON Schemas', 'Webhooks', 'Git Diff', 'unittest'],
+    stack: ['Python 3.13', 'Node.js 22', 'JSON Schemas', 'Webhooks', 'Idempotency & DLQ', 'Git Diff'],
     repoUrl: 'https://github.com/GabrielPedrosa07/ai-dev-workflows',
     repoLabel: 'Explorar workflows',
     screenshots: [
+      { src: './images/webhook-idempotency-lab.png', caption: 'Webhook Idempotency Lab — workbench Node.js com SHA-256, replay 200/422 e Dead-Letter Queue' },
       { src: './images/pre-commit-reviewer.png', caption: 'Pre-Commit Reviewer — inspeção local de git diff --staged com checklist e risk score' },
       { src: './images/webhook-contract-studio.png', caption: 'Webhook Contract Studio — validação de contratos JSON e webhooks' },
     ],
@@ -155,6 +161,66 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
 ]
 
 export const DEVLOG_ENTRIES: DevlogEntry[] = [
+  {
+    date: '2026-12-28',
+    project: 'J.A.R.V.I.S Desktop',
+    category: 'Desktop & IA',
+    title: 'Roteador de comandos locais, aliases fonéticos em PT-BR e fallback em dois níveis',
+    summary:
+      'Funil de resolução local em js/command-router.js e js/transcript-processor.js com normalização NFD, aliases fonéticos para apps e mídia, abertura combinada de múltiplos apps na mesma frase, fallback POST /api/resolve no Express e distância de Levenshtein antes de acionar a LLM.',
+    linkUrl: 'https://github.com/GabrielPedrosa07/jarvis-showcase',
+    linkLabel: 'Ver vitrine',
+  },
+  {
+    date: '2026-12-28',
+    project: 'NerdFluxo 2.0 + Hub Vértice',
+    category: 'Full-Stack',
+    title: 'Segurança, moderação e fila de comentários recentes no Painel Admin (/admin)',
+    summary:
+      'Suíte AdminPanelSecurityAndModerationTest (22 testes / 334 asserções) validando proteção IsAdmin (redirecionamento e 403), aprovação idempotente em Admin\\CommentController, fallback de slug em PostController/ProductController e painel Moderação & Comentários Recentes.',
+    linkUrl: 'https://github.com/GabrielPedrosa07/nerdfluxo-showcase',
+    linkLabel: 'Ver vitrine',
+  },
+  {
+    date: '2026-12-25',
+    project: 'AI Dev Workflows',
+    category: 'APIs & Automação',
+    title: 'Webhook Idempotency Lab — Idempotency-Key, SHA-256, backoff e DLQ em Node.js',
+    summary:
+      'Laboratório em Node.js 22 sem dependências externas com IdempotencyStore (hash SHA-256 canônico, X-Idempotent-Replay: true, conflito 409 e 422 PAYLOAD_MISMATCH), RetryQueue com backoff exponencial, Dead-Letter Queue e workbench HTML/JS (6/6 testes com node --test).',
+    linkUrl: 'https://github.com/GabrielPedrosa07/ai-dev-workflows/tree/main/webhook-idempotency-lab',
+    linkLabel: 'Ver código',
+  },
+  {
+    date: '2026-12-25',
+    project: 'NerdFluxo 2.0 + Hub Vértice',
+    category: 'Full-Stack',
+    title: 'Experiência de leitura em /posts/{post} com contagem UTF-8 e barra de progresso',
+    summary:
+      'Tokenização Unicode em Post::wordCount() garantindo tempo mínimo de 1 min sem quebrar acentos, pílula com palavras e percentual lido em tempo real, barra fixa em reading-progress.js via scaleX e suíte PostShowReadingExperienceTest (19 testes / 179 asserções).',
+    linkUrl: 'https://github.com/GabrielPedrosa07/nerdfluxo-showcase',
+    linkLabel: 'Ver vitrine',
+  },
+  {
+    date: '2026-12-24',
+    project: 'J.A.R.V.I.S Desktop',
+    category: 'Desktop & IA',
+    title: 'Controle de mídia do Windows (WinRT) e automação local do Spotify via PowerShell',
+    summary:
+      'Integração nativa em backend/server.js com teclas virtuais keybd_event via user32.dll, automação do Spotify via -EncodedCommand (spotify-controller.ps1) e validação real de troca de faixa via GlobalSystemMediaTransportControlsSessionManager (WinRT) em media-session.ps1.',
+    linkUrl: 'https://github.com/GabrielPedrosa07/jarvis-showcase',
+    linkLabel: 'Ver vitrine',
+  },
+  {
+    date: '2026-12-24',
+    project: 'NerdFluxo 2.0 + Hub Vértice',
+    category: 'Full-Stack',
+    title: 'Cache inteligente na Home (PortalCacheService) e barra de Categorias Populares',
+    summary:
+      'Persistência de arrays primitivos com reidratação Eloquent compatível com serializable_classes => false do Laravel 13, barra de Categorias Populares abaixo do Hero, hooks de invalidação no AppServiceProvider e suíte HomeCacheAndPopularCategoriesTest (19 testes / 198 asserções).',
+    linkUrl: 'https://github.com/GabrielPedrosa07/nerdfluxo-showcase',
+    linkLabel: 'Ver vitrine',
+  },
   {
     date: '2026-12-23',
     project: 'Tech Notes & Design Lab',

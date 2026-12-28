@@ -14,6 +14,7 @@ import { ArchitectureSection } from './components/ArchitectureSection'
 import { CategoryPills } from './components/CategoryPills'
 import { CommandPalette, CommandPaletteTrigger } from './components/CommandPalette'
 import { DevlogSection } from './components/DevlogSection'
+import { MetricsSection } from './components/MetricsSection'
 import {
   NavbarSectionLinks,
   ReadingProgressBar,
@@ -40,6 +41,7 @@ const NAV_SECTIONS: readonly NavSectionItem[] = [
   { id: 'diario', label: 'Diário Dev' },
   { id: 'arquitetura', label: 'Arquitetura' },
   { id: 'stack', label: 'Stack & Foco' },
+  { id: 'metricas', label: 'Métricas' },
 ]
 
 const NAV_SECTION_IDS: readonly string[] = NAV_SECTIONS.map((section) => section.id)
@@ -186,9 +188,9 @@ export default function App() {
           <a
             href="#topo"
             onClick={() => setActiveSection(null)}
-            className="flex items-center gap-3 group"
+            className="group flex shrink-0 items-center gap-3 whitespace-nowrap"
           >
-            <span className="flex h-9 w-9 items-center justify-center rounded-xl border border-white/15 bg-white/[0.04] font-mono text-sm font-semibold text-cyan-300 transition group-hover:border-cyan-400/50">
+            <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-white/15 bg-white/[0.04] font-mono text-sm font-semibold text-cyan-300 transition group-hover:border-cyan-400/50">
               GP
             </span>
             <div>
@@ -207,14 +209,14 @@ export default function App() {
             onSelect={setActiveSection}
           />
 
-          <div className="flex items-center gap-2.5">
+          <div className="flex shrink-0 items-center gap-2">
             <CommandPaletteTrigger onClick={openCommandPalette} />
             <ThemeSwitcher theme={theme} onChange={setTheme} />
             <a
               href="https://github.com/GabrielPedrosa07"
               target="_blank"
               rel="noreferrer"
-              className="inline-flex items-center gap-2 rounded-full border border-white/12 bg-white/[0.04] px-4 py-2 text-xs font-medium text-slate-200 transition hover:border-white/25 hover:bg-white/[0.08]"
+              className="inline-flex shrink-0 items-center gap-2 whitespace-nowrap rounded-full border border-white/12 bg-white/[0.04] px-3.5 py-2 text-xs font-medium text-slate-200 transition hover:border-white/25 hover:bg-white/[0.08]"
             >
               <Github className="h-3.5 w-3.5" />
               GitHub
@@ -471,6 +473,14 @@ export default function App() {
             })}
           </div>
         </section>
+
+        {/* Dynamic Metrics & Activity Timeline */}
+        <MetricsSection
+          projects={PORTFOLIO_PROJECTS}
+          entries={DEVLOG_ENTRIES}
+          onSelectProject={openProjectById}
+          onJumpToDevlog={() => navigateToSection('diario')}
+        />
       </main>
 
       {/* Footer */}

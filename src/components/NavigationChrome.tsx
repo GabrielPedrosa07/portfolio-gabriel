@@ -40,7 +40,7 @@ interface NavbarSectionLinksProps {
  */
 export function NavbarSectionLinks({ items, activeId, onSelect }: NavbarSectionLinksProps) {
   return (
-    <nav aria-label="Navegação principal" className="hidden items-center gap-2 text-sm md:flex">
+    <nav aria-label="Navegação principal" className="hidden items-center gap-0.5 text-xs lg:flex lg:gap-1.5 lg:text-sm">
       {items.map((item) => {
         const isActive = activeId === item.id
         return (
@@ -49,7 +49,7 @@ export function NavbarSectionLinks({ items, activeId, onSelect }: NavbarSectionL
             href={`#${item.id}`}
             aria-current={isActive ? 'location' : undefined}
             onClick={() => onSelect(item.id)}
-            className={`relative rounded-lg px-3 py-1.5 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400/60 ${
+            className={`relative whitespace-nowrap rounded-lg px-2 py-1.5 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400/60 xl:px-2.5 ${
               isActive ? 'font-medium text-white' : 'text-slate-300 hover:text-white'
             }`}
           >
