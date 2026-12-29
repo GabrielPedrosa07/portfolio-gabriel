@@ -65,6 +65,7 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
       'Hub de Comunidades com criação de servidores, canais padrão automáticos, Fórum de Dúvidas, Quizzes cronometrados e ranking de Karma.',
       'Busca Global (/busca) e de comunidades (/comunidades/buscar) com filtros por tipo, estados vazios com categorias populares e acessibilidade semântica.',
       'Painel /admin com card Diagnóstico do Sistema (SystemHealthInspector / nerdfluxo:health), fila de Moderação & Comentários Recentes e proteção IsAdmin.',
+      'Vitrine da Loja (/loja) com resumo do catálogo, faixas de preço calculadas em query SQL agregada única e ordenação rápida com paginação limpa.',
       'Ferramentas colaborativas no Vértice (Live Code, SQL Playground isolado e Lousa Digital) com deep-link ?tab= e experiência de leitura com Post::wordCount() e barra fixa.',
       'FormRequests em PT-BR com trim automático e suítes Feature PHPUnit 12 em SQLite cobrindo portal, loja, contato, busca, saúde, leitura, cache e /admin.',
     ],
@@ -73,6 +74,7 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
     repoLabel: 'Ver vitrine no GitHub',
     screenshots: [
       { src: './images/nerdfluxo-home.png', caption: 'Tela inicial — Hero editorial, destaques e acesso ao Hub & Calls' },
+      { src: './images/nerdfluxo-loja-vitrine.png', caption: 'Vitrine da Loja (/loja) — Resumo do catálogo, faixas de preço com contadores e ordenação rápida' },
       { src: './images/nerdfluxo-admin-moderation.png', caption: 'Painel Admin — Segurança IsAdmin, gráfico por categoria e Moderação & Comentários Recentes' },
       { src: './images/nerdfluxo-reading-progress.png', caption: 'Leitura de Artigo — Pílula com tempo estimado, contagem de palavras UTF-8 e barra de progresso' },
       { src: './images/nerdfluxo-home-cache.png', caption: 'Home & Cache — Barra de Categorias Populares alimentada pelo PortalCacheService' },
@@ -121,15 +123,17 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
     summary:
       'Coleção pública de ferramentas pequenas e bem testadas em Python e Node.js focadas em integração de APIs, validação de contratos JSON em webhooks (padrões comuns em delivery e marketplaces) e automações assistidas por agentes de IA.',
     highlights: [
+      'Agent Safety Guard em Python 3.13 (stdlib) com console web HTML/JS, dry-run obrigatório, isolamento em git worktree e aprovação HITL (200/422/403).',
       'Webhook Idempotency Lab em Node.js 22 (zero dependências) com Idempotency-Key, hash SHA-256 canônico, bloqueio 422 PAYLOAD_MISMATCH e RetryQueue com backoff exponencial + DLQ.',
       'Pre-Commit Reviewer em Python 3.13 (stdlib) com workbench HTML/JS para inspecionar git diff --staged, detectar credenciais hardcoded, logs esquecidos e falta de testes.',
       'Webhook Contract Studio em Python 3.13 validando payloads aninhados, tipagem estrita e versionamento de APIs.',
       'Suítes unitárias nativas (unittest em Python e node --test em Node.js) cobrindo casos de borda reais sem depender de pacotes externos.',
     ],
-    stack: ['Python 3.13', 'Node.js 22', 'JSON Schemas', 'Webhooks', 'Idempotency & DLQ', 'Git Diff'],
+    stack: ['Python 3.13', 'Node.js 22', 'JSON Schemas', 'Webhooks', 'Idempotency & DLQ', 'Agent Guardrails'],
     repoUrl: 'https://github.com/GabrielPedrosa07/ai-dev-workflows',
     repoLabel: 'Explorar workflows',
     screenshots: [
+      { src: './images/agent-safety-guard.png', caption: 'Agent Safety Guard — Console web com dry-run diff, isolamento git worktree, policy.json e aprovação HITL' },
       { src: './images/webhook-idempotency-lab.png', caption: 'Webhook Idempotency Lab — workbench Node.js com SHA-256, replay 200/422 e Dead-Letter Queue' },
       { src: './images/pre-commit-reviewer.png', caption: 'Pre-Commit Reviewer — inspeção local de git diff --staged com checklist e risk score' },
       { src: './images/webhook-contract-studio.png', caption: 'Webhook Contract Studio — validação de contratos JSON e webhooks' },
@@ -161,6 +165,26 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
 ]
 
 export const DEVLOG_ENTRIES: DevlogEntry[] = [
+  {
+    date: '2026-12-29',
+    project: 'AI Dev Workflows',
+    category: 'APIs & Automação',
+    title: 'Agent Safety Guard — dry-run obrigatório, git worktree e aprovação HITL em Python 3.13',
+    summary:
+      'Guardrails locais (stdlib Python 3.13) com console web HTML/JS e audit trail determinístico: isolamento obrigatório em git worktree (bloqueio em main/master), políticas allowlist/denylist (200/422/403), inspeção de diff em dry-run e suíte unitária (7/7 testes com unittest).',
+    linkUrl: 'https://github.com/GabrielPedrosa07/ai-dev-workflows/tree/main/agent-safety-guard',
+    linkLabel: 'Ver código',
+  },
+  {
+    date: '2026-12-29',
+    project: 'NerdFluxo 2.0 + Hub Vértice',
+    category: 'Full-Stack',
+    title: 'Vitrine da Loja (/loja) com faixas de preço agregadas e ordenação rápida',
+    summary:
+      'Redesign da vitrine em tema escuro com resumo do catálogo, pílulas de faixa de preço calculadas em query SQL agregada única (COUNT, MIN, MAX e SUM), atalhos de ordenação em 1 clique com desempate determinístico em App\\Models\\Product e suíte ShopShowcaseTest (19 testes / 186 asserções).',
+    linkUrl: 'https://github.com/GabrielPedrosa07/nerdfluxo-showcase',
+    linkLabel: 'Ver vitrine',
+  },
   {
     date: '2026-12-28',
     project: 'J.A.R.V.I.S Desktop',
