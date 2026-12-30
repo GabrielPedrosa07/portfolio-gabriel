@@ -192,7 +192,7 @@ export function ArchitectureSection({ layers, onSelectProject }: ArchitectureSec
                   <span>{layer.shortLabel}</span>
                   <span
                     className={`hidden font-mono text-[10px] sm:inline ${
-                      isActive ? 'text-slate-600' : 'text-slate-500'
+                      isActive ? 'text-slate-700' : 'text-slate-400'
                     }`}
                   >
                     0{index + 1}

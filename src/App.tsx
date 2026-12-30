@@ -170,6 +170,13 @@ export default function App() {
 
   return (
     <div className="relative min-h-screen bg-[var(--bg-base)] text-[#f4f6fb] transition-colors duration-200">
+      <a
+        href="#topo"
+        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-full focus:border focus:border-cyan-400/60 focus:bg-[var(--bg-base)] focus:px-4 focus:py-2 focus:text-xs focus:font-semibold focus:text-white focus:shadow-lg focus:outline-none focus:ring-2 focus:ring-cyan-400/70"
+      >
+        Pular para o conteúdo principal
+      </a>
+
       {/* Ambient background glow + subtle architectural grid */}
       <div className="pointer-events-none fixed inset-0 bg-grid-pattern opacity-70" />
       <div
@@ -225,7 +232,7 @@ export default function App() {
         </div>
       </header>
 
-      <main id="topo" className="relative z-10 mx-auto max-w-6xl px-6">
+      <main id="topo" tabIndex={-1} className="relative z-10 mx-auto max-w-6xl px-6 focus:outline-none">
         {/* Hero Section */}
         <section className="grid items-center gap-10 pb-14 pt-10 lg:grid-cols-12 lg:pt-14">
           <div className="lg:col-span-6">
@@ -321,15 +328,16 @@ export default function App() {
                     <button
                       key={slide.label}
                       type="button"
+                      aria-pressed={active}
                       onClick={() => setHeroShowcaseIndex(index)}
-                      className={`rounded-xl border px-3 py-2 text-left transition ${
+                      className={`rounded-xl border px-3 py-2 text-left transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400/70 ${
                         active
                           ? 'border-cyan-400/45 bg-cyan-400/10 text-white'
-                          : 'border-white/[0.07] bg-white/[0.02] text-slate-400 hover:border-white/15 hover:text-slate-200'
+                          : 'border-white/[0.07] bg-white/[0.02] text-slate-300 hover:border-white/15 hover:text-white'
                       }`}
                     >
                       <span className="block truncate text-xs font-semibold">{slide.label}</span>
-                      <span className="mt-0.5 block truncate font-mono text-[10px] opacity-75">
+                      <span className="mt-0.5 block truncate font-mono text-[10px] text-slate-400">
                         0{index + 1} · preview
                       </span>
                     </button>

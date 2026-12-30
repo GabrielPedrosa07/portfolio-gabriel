@@ -77,7 +77,7 @@ export function DevlogSection({ entries }: DevlogSectionProps) {
               onChange={(event) => setQuery(event.target.value)}
               placeholder="Buscar por projeto, tema, data ou stack..."
               aria-label="Buscar registros no diário de evolução"
-              className="w-full rounded-xl border border-white/12 bg-[var(--bg-input)] py-2.5 pl-10 pr-10 text-sm text-white placeholder:text-slate-500 transition focus:border-cyan-400/50 focus:outline-none focus:ring-2 focus:ring-cyan-400/20"
+              className="w-full rounded-xl border border-white/12 bg-[var(--bg-input)] py-2.5 pl-10 pr-10 text-sm text-white placeholder:text-slate-400 transition focus:border-cyan-400/50 focus:outline-none focus:ring-2 focus:ring-cyan-400/20"
             />
             {query && (
               <button
@@ -141,12 +141,12 @@ export function DevlogSection({ entries }: DevlogSectionProps) {
                   <div className="space-y-1.5">
                     <div className="flex flex-wrap items-center gap-2.5 font-mono text-xs">
                       <span className="text-cyan-300">{entry.date}</span>
-                      <span className="text-slate-600">•</span>
+                      <span className="text-slate-500" aria-hidden="true">•</span>
                       <span className="rounded-md border border-white/10 bg-white/[0.04] px-2 py-0.5 text-slate-200">
                         {entry.project}
                       </span>
                       <span className={`inline-flex items-center gap-1.5 ${accent.text}`}>
-                        <span className={`h-1.5 w-1.5 rounded-full ${accent.dot}`} />
+                        <span className={`h-1.5 w-1.5 rounded-full ${accent.dot}`} aria-hidden="true" />
                         {entry.category}
                       </span>
                     </div>

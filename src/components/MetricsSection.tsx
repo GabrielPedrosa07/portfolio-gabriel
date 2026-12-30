@@ -385,7 +385,7 @@ export function MetricsSection({
                       </div>
                       <span
                         className={`font-mono text-[10px] tabular-nums ${
-                          point.isLatest ? 'font-semibold text-cyan-300' : 'text-slate-500'
+                          point.isLatest ? 'font-semibold text-cyan-300' : 'text-slate-400'
                         }`}
                       >
                         {point.shortDate}
@@ -411,7 +411,7 @@ export function MetricsSection({
                       <div className="min-w-0">
                         <div className="flex flex-wrap items-center gap-2 font-mono text-[11px]">
                           <span className="text-cyan-300 tabular-nums">{formatDateBr(entry.date)}</span>
-                          <span className="text-slate-600">•</span>
+                          <span className="text-slate-500" aria-hidden="true">•</span>
                           <span className="text-slate-300">{entry.project}</span>
                           <span className={`hidden sm:inline ${accent.text}`}>· {entry.category}</span>
                         </div>

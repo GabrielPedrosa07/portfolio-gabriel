@@ -65,15 +65,17 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
       'Hub de Comunidades com criação de servidores, canais padrão automáticos, Fórum de Dúvidas, Quizzes cronometrados e ranking de Karma.',
       'Busca Global (/busca) e de comunidades (/comunidades/buscar) com filtros por tipo, estados vazios com categorias populares e acessibilidade semântica.',
       'Painel /admin com card Diagnóstico do Sistema (SystemHealthInspector / nerdfluxo:health), fila de Moderação & Comentários Recentes e proteção IsAdmin.',
+      'Models do Hub Vértice (Presence, Message, PrivateMessage) com tipagem estrita, null safety e reações extraídas para MessageReactionHelper.',
       'Vitrine da Loja (/loja) com resumo do catálogo, faixas de preço calculadas em query SQL agregada única e ordenação rápida com paginação limpa.',
       'Ferramentas colaborativas no Vértice (Live Code, SQL Playground isolado e Lousa Digital) com deep-link ?tab= e experiência de leitura com Post::wordCount() e barra fixa.',
-      'FormRequests em PT-BR com trim automático e suítes Feature PHPUnit 12 em SQLite cobrindo portal, loja, contato, busca, saúde, leitura, cache e /admin.',
+      'FormRequests em PT-BR com trim automático e suítes Feature PHPUnit 12 em SQLite cobrindo portal, loja, contato, busca, saúde, leitura, cache, /admin e models do Vértice.',
     ],
     stack: ['Laravel 13', 'PHP 8.5', 'Tailwind CSS v4', 'Vite 8', 'WebRTC', 'SQLite WAL', 'PHPUnit 12'],
     repoUrl: 'https://github.com/GabrielPedrosa07/nerdfluxo-showcase',
     repoLabel: 'Ver vitrine no GitHub',
     screenshots: [
       { src: './images/nerdfluxo-home.png', caption: 'Tela inicial — Hero editorial, destaques e acesso ao Hub & Calls' },
+      { src: './images/nerdfluxo-vertice-models.png', caption: 'Hub Vértice — Chat, reações com MessageReactionHelper e tipagem segura nos models' },
       { src: './images/nerdfluxo-loja-vitrine.png', caption: 'Vitrine da Loja (/loja) — Resumo do catálogo, faixas de preço com contadores e ordenação rápida' },
       { src: './images/nerdfluxo-admin-moderation.png', caption: 'Painel Admin — Segurança IsAdmin, gráfico por categoria e Moderação & Comentários Recentes' },
       { src: './images/nerdfluxo-reading-progress.png', caption: 'Leitura de Artigo — Pílula com tempo estimado, contagem de palavras UTF-8 e barra de progresso' },
@@ -149,15 +151,17 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
     summary:
       'Base pública de anotações técnicas e resumos visuais acompanhando a evolução de modelos multimodais (como Seedance, Claude e ChatGPT), prototipação direta em código, design systems e o uso de IA na engenharia de software e engenharia reversa.',
     highlights: [
+      'Workbench interativo em W3C Design Tokens (2025.10) + @theme Tailwind v4 comparando tokens semânticos contra geração sem guardrails.',
       'Protótipo interativo em HTML/CSS/Tailwind comparando wireframe e UI final com inspetor de tokens e estados reativos.',
       'Análise prática da família Seedance (vídeo + áudio + referências visuais) no fluxo de direção e motion.',
       'Boas práticas para manter identidade visual com tokens CSS/Tailwind ao prototipar interfaces com IA.',
       'Estudos sobre agentes navegando grafos de chamadas e xrefs via MCP em engenharia reversa (GhidraMCP e IDA MCP Server).',
     ],
-    stack: ['Design Systems', 'UI & Motion', 'Seedance', 'Claude / ChatGPT', 'Engenharia de Software'],
+    stack: ['Design Systems', 'W3C Design Tokens', 'UI & Motion', 'Seedance', 'Claude / ChatGPT'],
     repoUrl: 'https://github.com/GabrielPedrosa07/tech-notes-visuals',
     repoLabel: 'Ler notas técnicas',
     screenshots: [
+      { src: './images/design-tokens-ia.png', caption: 'Design Tokens & IA — W3C DTCG 2025.10, @theme Tailwind v4 e auditoria de consistência' },
       { src: './images/prototipacao-codigo-ia.png', caption: 'Protótipo Interativo — Inspetor de tokens CSS, estados da UI e snippet Tailwind em código' },
       { src: './images/seedance-design.png', caption: 'Estudo visual — Seedance, Claude e ChatGPT no fluxo de design atual' },
     ],
@@ -165,6 +169,26 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
 ]
 
 export const DEVLOG_ENTRIES: DevlogEntry[] = [
+  {
+    date: '2026-12-30',
+    project: 'Tech Notes & Design Lab',
+    category: 'Design & Notas',
+    title: 'Consistência visual com IA: W3C Design Tokens 2025.10 e @theme no Tailwind v4',
+    summary:
+      'Nota técnica e workbench interativo em HTML/CSS comparando tokens semânticos (design.tokens.json no padrão W3C DTCG 2025.10 mapeado para @theme no Tailwind v4) contra geração sem guardrails, com auditoria de desvios e contraste.',
+    linkUrl: 'https://github.com/GabrielPedrosa07/tech-notes-visuals/blob/main/notas/2026-12-30-design-tokens-ia-consistencia.md',
+    linkLabel: 'Ver nota no GitHub',
+  },
+  {
+    date: '2026-12-30',
+    project: 'NerdFluxo 2.0 + Hub Vértice',
+    category: 'Full-Stack',
+    title: 'Refatoração de tipagem, null safety e testes nos models do Vértice',
+    summary:
+      'Tipagem estrita e proteção de casos nulos em Presence, Message e PrivateMessage com extração do helper MessageReactionHelper, migration idempotente e suítes VerticeModelsHelpersTest e VerticeModelsNullSafetyTest (23 testes / 275 asserções).',
+    linkUrl: 'https://github.com/GabrielPedrosa07/nerdfluxo-showcase',
+    linkLabel: 'Ver vitrine',
+  },
   {
     date: '2026-12-29',
     project: 'AI Dev Workflows',

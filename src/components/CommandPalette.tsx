@@ -13,6 +13,7 @@ import {
   X,
 } from 'lucide-react'
 import type { PortfolioProject } from '../data/portfolioData'
+import { useDialogFocusTrap } from '../hooks/useDialogFocusTrap'
 import type { NavSectionItem } from './NavigationChrome'
 import type { PortfolioTheme } from './ThemeSwitcher'
 
@@ -91,9 +92,12 @@ export function CommandPalette({
   const [activeIndex, setActiveIndex] = useState(0)
   const [copiedGithub, setCopiedGithub] = useState(false)
 
+  const dialogRef = useRef<HTMLDivElement>(null)
   const inputRef = useRef<HTMLInputElement>(null)
   const optionRefs = useRef<Array<HTMLButtonElement | null>>([])
   const copyTimerRef = useRef<number | null>(null)
+
+  useDialogFocusTrap(open, dialogRef, inputRef)
 
   useEffect(() => {
     return () => {
@@ -113,12 +117,7 @@ export function CommandPalette({
     const previousOverflow = document.body.style.overflow
     document.body.style.overflow = 'hidden'
 
-    const focusTimer = window.setTimeout(() => {
-      inputRef.current?.focus()
-    }, 20)
-
     return () => {
-      window.clearTimeout(focusTimer)
       document.body.style.overflow = previousOverflow
     }
   }, [open])
@@ -321,6 +320,8 @@ export function CommandPalette({
           className="fixed inset-0 z-50 flex items-start justify-center bg-black/75 px-4 pt-20 backdrop-blur-md sm:pt-24"
         >
           <motion.div
+            ref={dialogRef}
+            tabIndex={-1}
             role="dialog"
             aria-modal="true"
             aria-label="Paleta de comandos e busca rápida"
@@ -329,7 +330,7 @@ export function CommandPalette({
             exit={{ opacity: 0, scale: 0.97, y: -8 }}
             transition={{ duration: 0.18, ease: [0.22, 1, 0.36, 1] }}
             onClick={(event) => event.stopPropagation()}
-            className="glass-panel w-full max-w-2xl overflow-hidden rounded-3xl border border-white/15"
+            className="glass-panel w-full max-w-2xl overflow-hidden rounded-3xl border border-white/15 focus:outline-none"
           >
             {/* Search Header */}
             <div className="flex items-center gap-3 border-b border-white/[0.08] bg-[var(--bg-input)] px-5 py-4">
@@ -337,6 +338,12 @@ export function CommandPalette({
               <input
                 ref={inputRef}
                 type="text"
+                role="combobox"
+                aria-expanded={open}
+                aria-controls="command-palette-listbox"
+                aria-activedescendant={
+                  filteredItems.length > 0 ? `cmd-option-${activeIndex}` : undefined
+                }
                 value={query}
                 onChange={(event) => setQuery(event.target.value)}
                 placeholder="Buscar projeto, seção, stack ou ação rápida..."
@@ -348,7 +355,7 @@ export function CommandPalette({
                   type="button"
                   onClick={() => setQuery('')}
                   aria-label="Limpar busca"
-                  className="rounded-lg border border-white/10 bg-white/[0.04] px-2 py-1 text-[11px] text-slate-300 transition hover:border-white/25 hover:text-white"
+                  className="rounded-lg border border-white/10 bg-white/[0.04] px-2 py-1 text-[11px] text-slate-200 transition hover:border-white/25 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400/70"
                 >
                   Limpar
                 </button>
@@ -357,14 +364,15 @@ export function CommandPalette({
                 type="button"
                 onClick={onClose}
                 aria-label="Fechar paleta de comandos"
-                className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-white/10 bg-white/[0.04] text-slate-300 transition hover:border-white/25 hover:text-white"
+                className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-white/10 bg-white/[0.04] text-slate-200 transition hover:border-white/25 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400/70"
               >
-                <X className="h-4 w-4" />
+                <X className="h-4 w-4" aria-hidden="true" />
               </button>
             </div>
 
             {/* Results List */}
             <div
+              id="command-palette-listbox"
               role="listbox"
               aria-label="Resultados de comandos"
               className="max-h-[58vh] overflow-y-auto p-3"
@@ -393,6 +401,7 @@ export function CommandPalette({
                         return (
                           <button
                             key={item.id}
+                            id={`cmd-option-${currentIndex}`}
                             ref={(el) => {
                               optionRefs.current[currentIndex] = el
                             }}
@@ -461,7 +470,7 @@ export function CommandPalette({
                 <span>↵ selecionar</span>
                 <span>esc fechar</span>
               </div>
-              <span className="text-slate-500 tabular-nums">
+              <span className="text-slate-400 tabular-nums">
                 {filteredItems.length} {filteredItems.length === 1 ? 'comando' : 'comandos'}
               </span>
             </div>
