@@ -64,7 +64,7 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
       'Design system escuro cinematográfico com cards de destaque, barra Em Alta e Categorias Populares em cache via PortalCacheService.',
       'Hub de Comunidades com criação de servidores, canais padrão automáticos, Fórum de Dúvidas, Quizzes cronometrados e ranking de Karma.',
       'Busca Global (/busca) e de comunidades (/comunidades/buscar) com filtros por tipo, estados vazios com categorias populares e acessibilidade semântica.',
-      'Painel /admin com card Diagnóstico do Sistema (SystemHealthInspector / nerdfluxo:health), fila de Moderação & Comentários Recentes e proteção IsAdmin.',
+      'Painel /admin com card Diagnóstico do Sistema (SystemHealthInspector / nerdfluxo:health), CRUD completo de categorias (/admin/categories com Category::generateUniqueSlug()), fila de Moderação & Comentários Recentes e proteção IsAdmin.',
       'Models do Hub Vértice (Presence, Message, PrivateMessage) com tipagem estrita, null safety e reações extraídas para MessageReactionHelper.',
       'Vitrine da Loja (/loja) com resumo do catálogo, faixas de preço calculadas em query SQL agregada única e ordenação rápida com paginação limpa.',
       'Ferramentas colaborativas no Vértice (Live Code, SQL Playground isolado e Lousa Digital) com deep-link ?tab= e experiência de leitura com Post::wordCount() e barra fixa.',
@@ -75,6 +75,7 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
     repoLabel: 'Ver vitrine no GitHub',
     screenshots: [
       { src: './images/nerdfluxo-home.png', caption: 'Tela inicial — Hero editorial, destaques e acesso ao Hub & Calls' },
+      { src: './images/nerdfluxo-admin-categorias.png', caption: 'Gerenciar Categorias (/admin/categories) — Seletor de cor editorial #RRGGBB, ícones em emoji, pré-visualização ao vivo e CRUD completo' },
       { src: './images/nerdfluxo-vertice-models.png', caption: 'Hub Vértice — Chat, reações com MessageReactionHelper e tipagem segura nos models' },
       { src: './images/nerdfluxo-loja-vitrine.png', caption: 'Vitrine da Loja (/loja) — Resumo do catálogo, faixas de preço com contadores e ordenação rápida' },
       { src: './images/nerdfluxo-admin-moderation.png', caption: 'Painel Admin — Segurança IsAdmin, gráfico por categoria e Moderação & Comentários Recentes' },
@@ -104,7 +105,7 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
       'Orbe central vivo animado em Canvas 2D usando um motor compacto de Simplex Noise 3D em JS puro.',
       'Roteador local de comandos com normalização NFD, aliases fonéticos em PT-BR, resolução de múltiplos apps na mesma frase e fallback em dois níveis (/api/resolve antes da LLM).',
       'Wake word contínuo em segundo plano (System.Speech/PowerShell) separado da transcrição offline em PT-BR com Vosk (KaldiRecognizer).',
-      'Controle nativo de mídia do Windows (keybd_event + WinRT media-session.ps1), automação local do Spotify, bandeja do sistema (Tray) e instalador NSIS.',
+      'Controle nativo de mídia do Windows (keybd_event + WinRT media-session.ps1), automação local do Spotify, bandeja do sistema (Tray) e instalador NSIS com asarUnpack (resolveExternalScriptPath / resolvePackagedAsset).',
     ],
     stack: ['Electron 41', 'Node.js', 'Express', 'Canvas 2D', 'Simplex Noise 3D', 'Vosk STT', 'PowerShell'],
     repoUrl: 'https://github.com/GabrielPedrosa07/jarvis-showcase',
@@ -169,6 +170,26 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
 ]
 
 export const DEVLOG_ENTRIES: DevlogEntry[] = [
+  {
+    date: '2026-12-31',
+    project: 'J.A.R.V.I.S Desktop',
+    category: 'Desktop & IA',
+    title: 'Empacotamento seguro de scripts nativos no Electron com asarUnpack',
+    summary:
+      'Separação de scripts .ps1 e .py via build.asarUnpack no electron-builder com resolução em três níveis (app.asar.unpacked, diretório app plano e extração sob demanda para runtime) em resolveExternalScriptPath (backend/server.js) e resolvePackagedAsset (desktop/main.cjs).',
+    linkUrl: 'https://github.com/GabrielPedrosa07/jarvis-showcase',
+    linkLabel: 'Ver vitrine',
+  },
+  {
+    date: '2026-12-31',
+    project: 'NerdFluxo 2.0 + Hub Vértice',
+    category: 'Full-Stack',
+    title: 'CRUD completo de Categorias no Painel Admin (/admin/categories)',
+    summary:
+      'Gerenciamento completo com FormRequests compartilhados em PT-BR (StoreCategoryRequest e UpdateCategoryRequest), seletor de cor editorial #RRGGBB e ícones em emoji com pré-visualização ao vivo, deduplicação segura em Category::generateUniqueSlug(), bloqueio de exclusão com posts vinculados e suíte AdminCategoryCrudTest (20 testes / 210 asserções).',
+    linkUrl: 'https://github.com/GabrielPedrosa07/nerdfluxo-showcase',
+    linkLabel: 'Ver vitrine',
+  },
   {
     date: '2026-12-30',
     project: 'Tech Notes & Design Lab',

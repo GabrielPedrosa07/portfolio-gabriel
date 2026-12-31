@@ -1,4 +1,4 @@
-import { motion, useScroll, useSpring } from 'framer-motion'
+import { motion, useReducedMotion, useScroll, useSpring } from 'framer-motion'
 
 export interface NavSectionItem {
   id: string
@@ -9,6 +9,7 @@ export interface NavSectionItem {
  * Smooth top reading progress bar driven by page scroll position.
  */
 export function ReadingProgressBar() {
+  const prefersReducedMotion = useReducedMotion()
   const { scrollYProgress } = useScroll()
   const scaleX = useSpring(scrollYProgress, {
     stiffness: 280,
@@ -22,7 +23,7 @@ export function ReadingProgressBar() {
       className="pointer-events-none absolute inset-x-0 top-0 h-[2px] overflow-hidden bg-white/[0.04]"
     >
       <motion.div
-        style={{ scaleX }}
+        style={{ scaleX: prefersReducedMotion ? scrollYProgress : scaleX }}
         className="h-full w-full origin-left bg-gradient-to-r from-cyan-400 via-sky-300 to-rose-400 shadow-[0_0_12px_rgba(34,211,238,0.55)]"
       />
     </div>

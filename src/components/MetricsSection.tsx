@@ -1,5 +1,5 @@
 import { useMemo } from 'react'
-import { motion } from 'framer-motion'
+import { motion, useReducedMotion } from 'framer-motion'
 import {
   Activity,
   ArrowUpRight,
@@ -77,6 +77,7 @@ export function MetricsSection({
   onSelectProject,
   onJumpToDevlog,
 }: MetricsSectionProps) {
+  const prefersReducedMotion = useReducedMotion()
   const {
     totalScreenshots,
     activeDaysCount,
@@ -280,7 +281,7 @@ export function MetricsSection({
                     </div>
                     <div className="mt-2 h-2 overflow-hidden rounded-full bg-white/[0.06]">
                       <motion.div
-                        initial={{ width: 0 }}
+                        initial={prefersReducedMotion ? false : { width: 0 }}
                         whileInView={{ width: `${Math.max(stat.sharePercent, 6)}%` }}
                         viewport={{ once: true, amount: 0.4 }}
                         transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}

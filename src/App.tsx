@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { AnimatePresence, motion } from 'framer-motion'
+import { AnimatePresence, MotionConfig, motion, useReducedMotion } from 'framer-motion'
 import {
   ArrowUpRight,
   Code2,
@@ -21,6 +21,7 @@ import {
   type NavSectionItem,
 } from './components/NavigationChrome'
 import { ProjectModal } from './components/ProjectModal'
+import { ScrollReveal } from './components/ScrollReveal'
 import {
   THEME_STORAGE_KEY,
   ThemeSwitcher,
@@ -70,8 +71,10 @@ const ACCENT_STYLES: Record<PortfolioProject['accent'], { badge: string; dot: st
 }
 
 export default function App() {
+  const prefersReducedMotion = useReducedMotion()
   const [selectedCategory, setSelectedCategory] = useState<'Todos' | ProjectCategory>('Todos')
   const [heroShowcaseIndex, setHeroShowcaseIndex] = useState(0)
+  const [isHeroPaused, setIsHeroPaused] = useState(false)
   const [activeProject, setActiveProject] = useState<PortfolioProject | null>(null)
   const [isCommandPaletteOpen, setIsCommandPaletteOpen] = useState(false)
   const [activeSection, setActiveSection] = useActiveSection(NAV_SECTION_IDS)
@@ -116,7 +119,9 @@ export default function App() {
     setActiveSection(sectionId === 'topo' ? null : sectionId)
     const target = document.getElementById(sectionId)
     if (target) {
-      target.scrollIntoView({ behavior: 'smooth', block: 'start' })
+      const reduceMotion =
+        prefersReducedMotion || window.matchMedia('(prefers-reduced-motion: reduce)').matches
+      target.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'start' })
     }
   }
 
@@ -146,11 +151,12 @@ export default function App() {
   ]
 
   useEffect(() => {
+    if (prefersReducedMotion || isHeroPaused) return
     const timer = window.setInterval(() => {
       setHeroShowcaseIndex((prev) => (prev + 1) % heroSlides.length)
     }, 5500)
     return () => window.clearInterval(timer)
-  }, [heroSlides.length])
+  }, [heroSlides.length, prefersReducedMotion, isHeroPaused])
 
   const filteredProjects =
     selectedCategory === 'Todos'
@@ -169,7 +175,8 @@ export default function App() {
   }
 
   return (
-    <div className="relative min-h-screen bg-[var(--bg-base)] text-[#f4f6fb] transition-colors duration-200">
+    <MotionConfig reducedMotion="user">
+      <div className="relative min-h-screen bg-[var(--bg-base)] text-[#f4f6fb] transition-colors duration-200">
       <a
         href="#topo"
         className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-full focus:border focus:border-cyan-400/60 focus:bg-[var(--bg-base)] focus:px-4 focus:py-2 focus:text-xs focus:font-semibold focus:text-white focus:shadow-lg focus:outline-none focus:ring-2 focus:ring-cyan-400/70"
@@ -237,7 +244,7 @@ export default function App() {
         <section className="grid items-center gap-10 pb-14 pt-10 lg:grid-cols-12 lg:pt-14">
           <div className="lg:col-span-6">
             <div className="inline-flex items-center gap-2 rounded-full border border-cyan-400/25 bg-cyan-400/10 px-3.5 py-1.5 font-mono text-xs text-cyan-200">
-              <span className="h-2 w-2 rounded-full bg-cyan-400 animate-pulse" />
+              <span className="h-2 w-2 rounded-full bg-cyan-400 motion-safe:animate-pulse" />
               Laboratório pessoal de software, design e IA
             </div>
 
@@ -289,7 +296,13 @@ export default function App() {
 
           {/* Interactive Hero Preview Frame */}
           <div className="lg:col-span-6">
-            <div className="glass-panel overflow-hidden rounded-3xl p-3">
+            <div
+              onMouseEnter={() => setIsHeroPaused(true)}
+              onMouseLeave={() => setIsHeroPaused(false)}
+              onFocusCapture={() => setIsHeroPaused(true)}
+              onBlurCapture={() => setIsHeroPaused(false)}
+              className="glass-panel overflow-hidden rounded-3xl p-3"
+            >
               <div className="flex items-center justify-between border-b border-white/[0.07] px-3 pb-3 pt-1">
                 <div className="flex items-center gap-1.5">
                   <span className="h-2.5 w-2.5 rounded-full bg-rose-500/80" />
@@ -349,7 +362,8 @@ export default function App() {
         </section>
 
         {/* Bento Showcase Grid */}
-        <section id="projetos" className="scroll-mt-24 py-16">
+        <ScrollReveal>
+          <section id="projetos" className="scroll-mt-24 py-16">
           <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
             <div className="max-w-lg">
               <span className="font-mono text-xs uppercase tracking-[0.18em] text-cyan-300">
@@ -435,15 +449,21 @@ export default function App() {
             })}
           </div>
         </section>
+        </ScrollReveal>
 
         {/* Auto-Documented Devlog Section */}
-        <DevlogSection entries={DEVLOG_ENTRIES} />
+        <ScrollReveal>
+          <DevlogSection entries={DEVLOG_ENTRIES} />
+        </ScrollReveal>
 
         {/* Interactive Architecture Comparison */}
-        <ArchitectureSection layers={ARCHITECTURE_LAYERS} onSelectProject={openProjectById} />
+        <ScrollReveal>
+          <ArchitectureSection layers={ARCHITECTURE_LAYERS} onSelectProject={openProjectById} />
+        </ScrollReveal>
 
         {/* Craft Pillars / Stack Section */}
-        <section id="stack" className="scroll-mt-24 py-16">
+        <ScrollReveal>
+          <section id="stack" className="scroll-mt-24 py-16">
           <div>
             <span className="font-mono text-xs uppercase tracking-[0.18em] text-emerald-300">
               04 · Stack &amp; Foco Técnico
@@ -481,14 +501,17 @@ export default function App() {
             })}
           </div>
         </section>
+        </ScrollReveal>
 
         {/* Dynamic Metrics & Activity Timeline */}
-        <MetricsSection
-          projects={PORTFOLIO_PROJECTS}
-          entries={DEVLOG_ENTRIES}
-          onSelectProject={openProjectById}
-          onJumpToDevlog={() => navigateToSection('diario')}
-        />
+        <ScrollReveal>
+          <MetricsSection
+            projects={PORTFOLIO_PROJECTS}
+            entries={DEVLOG_ENTRIES}
+            onSelectProject={openProjectById}
+            onJumpToDevlog={() => navigateToSection('diario')}
+          />
+        </ScrollReveal>
       </main>
 
       {/* Footer */}
@@ -537,5 +560,6 @@ export default function App() {
         onToggleTheme={toggleTheme}
       />
     </div>
+    </MotionConfig>
   )
 }
