@@ -22,6 +22,7 @@ import {
 } from './components/NavigationChrome'
 import { ProjectModal } from './components/ProjectModal'
 import { ScrollReveal } from './components/ScrollReveal'
+import { StackTagStrip } from './components/StackTagStrip'
 import {
   THEME_STORAGE_KEY,
   ThemeSwitcher,
@@ -36,6 +37,7 @@ import {
   type PortfolioProject,
   type ProjectCategory,
 } from './data/portfolioData'
+import { entryMatchesTech, projectMatchesTech } from './utils/techFilter'
 
 const NAV_SECTIONS: readonly NavSectionItem[] = [
   { id: 'projetos', label: 'Projetos' },
@@ -73,6 +75,7 @@ const ACCENT_STYLES: Record<PortfolioProject['accent'], { badge: string; dot: st
 export default function App() {
   const prefersReducedMotion = useReducedMotion()
   const [selectedCategory, setSelectedCategory] = useState<'Todos' | ProjectCategory>('Todos')
+  const [selectedTech, setSelectedTech] = useState<string | null>(null)
   const [heroShowcaseIndex, setHeroShowcaseIndex] = useState(0)
   const [isHeroPaused, setIsHeroPaused] = useState(false)
   const [activeProject, setActiveProject] = useState<PortfolioProject | null>(null)
@@ -162,6 +165,20 @@ export default function App() {
     selectedCategory === 'Todos'
       ? PORTFOLIO_PROJECTS
       : PORTFOLIO_PROJECTS.filter((project) => project.category === selectedCategory)
+
+  const toggleTech = (tech: string) => {
+    setSelectedTech((prev) => (prev?.toLowerCase() === tech.toLowerCase() ? null : tech))
+  }
+
+  const clearTech = () => setSelectedTech(null)
+
+  const matchingTechProjectsCount = selectedTech
+    ? filteredProjects.filter((project) => projectMatchesTech(project, selectedTech)).length
+    : filteredProjects.length
+
+  const matchingTechEntriesCount = selectedTech
+    ? DEVLOG_ENTRIES.filter((entry) => entryMatchesTech(entry, selectedTech, PORTFOLIO_PROJECTS)).length
+    : DEVLOG_ENTRIES.length
 
   const openProjectModal = (project: PortfolioProject) => {
     setActiveProject(project)
@@ -381,9 +398,37 @@ export default function App() {
             />
           </div>
 
-          <div className="mt-10 grid gap-6 md:grid-cols-2">
+          <div className="mt-6 flex flex-col gap-3 rounded-2xl border border-white/[0.07] bg-[var(--bg-input)] px-4 py-3 sm:flex-row sm:items-center sm:justify-between">
+            <StackTagStrip
+              selectedTech={selectedTech}
+              onToggleTech={toggleTech}
+              onClearTech={clearTech}
+              ariaLabel="Destacar projetos e entregas por tecnologia"
+            />
+            {selectedTech && (
+              <div className="flex shrink-0 items-center gap-3 font-mono text-[11px] text-cyan-200">
+                <span className="tabular-nums">
+                  {matchingTechProjectsCount}{' '}
+                  {matchingTechProjectsCount === 1 ? 'projeto' : 'projetos'} · {matchingTechEntriesCount}{' '}
+                  {matchingTechEntriesCount === 1 ? 'registro' : 'registros'}
+                </span>
+                <button
+                  type="button"
+                  onClick={() => navigateToSection('diario')}
+                  className="inline-flex items-center gap-1 rounded-full border border-cyan-400/35 bg-cyan-400/10 px-2.5 py-1 text-cyan-200 transition hover:border-cyan-300/60 hover:text-white"
+                >
+                  Ver no Diário
+                  <ArrowUpRight className="h-3 w-3" aria-hidden="true" />
+                </button>
+              </div>
+            )}
+          </div>
+
+          <div className="mt-8 grid gap-6 md:grid-cols-2">
             {filteredProjects.map((project) => {
               const accent = ACCENT_STYLES[project.accent]
+              const isTechMatch = projectMatchesTech(project, selectedTech)
+              const hasTechFilter = selectedTech !== null
               return (
                 <article
                   key={project.id}
@@ -392,12 +437,21 @@ export default function App() {
                   aria-label={`Abrir detalhes de ${project.title}`}
                   onClick={() => openProjectModal(project)}
                   onKeyDown={(event) => {
-                    if (event.key === 'Enter' || event.key === ' ') {
+                    if (
+                      (event.key === 'Enter' || event.key === ' ') &&
+                      event.target === event.currentTarget
+                    ) {
                       event.preventDefault()
                       openProjectModal(project)
                     }
                   }}
-                  className={`glass-panel group cursor-pointer overflow-hidden rounded-3xl p-5 transition duration-300 hover:-translate-y-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400/60 ${accent.ring}`}
+                  className={`glass-panel group cursor-pointer overflow-hidden rounded-3xl p-5 transition duration-300 hover:-translate-y-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400/60 ${accent.ring} ${
+                    hasTechFilter
+                      ? isTechMatch
+                        ? 'border-cyan-400/50 ring-1 ring-cyan-400/30 shadow-[0_0_32px_rgba(34,211,238,0.12)]'
+                        : 'opacity-45 hover:opacity-85'
+                      : ''
+                  }`}
                 >
                   <div className="relative aspect-[16/9] overflow-hidden rounded-2xl border border-white/[0.07] bg-[var(--bg-stage)]">
                     <img
@@ -434,14 +488,28 @@ export default function App() {
                     </div>
 
                     <div className="mt-4 flex flex-wrap gap-1.5">
-                      {project.stack.slice(0, 5).map((tech) => (
-                        <span
-                          key={tech}
-                          className="rounded-lg border border-white/[0.08] bg-white/[0.03] px-2.5 py-1 font-mono text-[11px] text-slate-300"
-                        >
-                          {tech}
-                        </span>
-                      ))}
+                      {project.stack.slice(0, 5).map((tech) => {
+                        const isSelectedTech = selectedTech?.toLowerCase() === tech.toLowerCase()
+                        return (
+                          <button
+                            key={tech}
+                            type="button"
+                            aria-pressed={isSelectedTech}
+                            title={`Filtrar projetos e diário por ${tech}`}
+                            onClick={(event) => {
+                              event.stopPropagation()
+                              toggleTech(tech)
+                            }}
+                            className={`rounded-lg border px-2.5 py-1 font-mono text-[11px] transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400/70 ${
+                              isSelectedTech
+                                ? 'border-cyan-400/75 bg-cyan-400/15 text-cyan-200'
+                                : 'border-white/[0.08] bg-white/[0.03] text-slate-300 hover:border-cyan-400/40 hover:bg-white/[0.07] hover:text-white'
+                            }`}
+                          >
+                            {tech}
+                          </button>
+                        )
+                      })}
                     </div>
                   </div>
                 </article>
@@ -453,7 +521,13 @@ export default function App() {
 
         {/* Auto-Documented Devlog Section */}
         <ScrollReveal>
-          <DevlogSection entries={DEVLOG_ENTRIES} />
+          <DevlogSection
+            entries={DEVLOG_ENTRIES}
+            projects={PORTFOLIO_PROJECTS}
+            selectedTech={selectedTech}
+            onToggleTech={toggleTech}
+            onClearTech={clearTech}
+          />
         </ScrollReveal>
 
         {/* Interactive Architecture Comparison */}
@@ -545,7 +619,12 @@ export default function App() {
       </footer>
 
       {/* Case Study Detail Modal */}
-      <ProjectModal project={activeProject} onClose={() => setActiveProject(null)} />
+      <ProjectModal
+        project={activeProject}
+        selectedTech={selectedTech}
+        onSelectTech={(tech) => setSelectedTech(tech)}
+        onClose={() => setActiveProject(null)}
+      />
 
       {/* Quick Command Palette (Ctrl+K) */}
       <CommandPalette

@@ -1,29 +1,43 @@
 import { useMemo, useState } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
 import { ExternalLink, RotateCcw, Search, X } from 'lucide-react'
-import type { DevlogEntry, ProjectCategory } from '../data/portfolioData'
+import type { DevlogEntry, PortfolioProject, ProjectCategory } from '../data/portfolioData'
+import { entryMatchesTech } from '../utils/techFilter'
 import { CATEGORIES, CATEGORY_ACCENTS, CategoryPills } from './CategoryPills'
+import { StackTagStrip } from './StackTagStrip'
 
 interface DevlogSectionProps {
   entries: DevlogEntry[]
+  projects: PortfolioProject[]
+  selectedTech: string | null
+  onToggleTech: (tech: string) => void
+  onClearTech: () => void
 }
 
 /**
- * Interactive development log with instant search, category filter pills, and dynamic counter.
+ * Interactive development log with instant search, category filter pills,
+ * synchronized stack tag filter, and dynamic counter.
  */
-export function DevlogSection({ entries }: DevlogSectionProps) {
+export function DevlogSection({
+  entries,
+  projects,
+  selectedTech,
+  onToggleTech,
+  onClearTech,
+}: DevlogSectionProps) {
   const [query, setQuery] = useState('')
   const [selectedCategory, setSelectedCategory] = useState<'Todos' | ProjectCategory>('Todos')
 
   const normalizedQuery = query.trim().toLowerCase()
 
   const searchMatchedEntries = useMemo(() => {
-    if (!normalizedQuery) return entries
     return entries.filter((entry) => {
+      if (!entryMatchesTech(entry, selectedTech, projects)) return false
+      if (!normalizedQuery) return true
       const haystack = `${entry.date} ${entry.project} ${entry.category} ${entry.title} ${entry.summary}`.toLowerCase()
       return haystack.includes(normalizedQuery)
     })
-  }, [entries, normalizedQuery])
+  }, [entries, projects, selectedTech, normalizedQuery])
 
   const categoryCounts = useMemo(() => {
     const counts: Partial<Record<'Todos' | ProjectCategory, number>> = {
@@ -41,11 +55,13 @@ export function DevlogSection({ entries }: DevlogSectionProps) {
     return searchMatchedEntries.filter((entry) => entry.category === selectedCategory)
   }, [searchMatchedEntries, selectedCategory])
 
-  const hasActiveFilter = normalizedQuery.length > 0 || selectedCategory !== 'Todos'
+  const hasActiveFilter =
+    normalizedQuery.length > 0 || selectedCategory !== 'Todos' || selectedTech !== null
 
   const resetFilters = () => {
     setQuery('')
     setSelectedCategory('Todos')
+    onClearTech()
   }
 
   return (
@@ -101,11 +117,20 @@ export function DevlogSection({ entries }: DevlogSectionProps) {
           </div>
         </div>
 
+        <div className="mt-3.5 border-t border-white/[0.06] pt-3">
+          <StackTagStrip
+            selectedTech={selectedTech}
+            onToggleTech={onToggleTech}
+            ariaLabel="Filtrar diário por tecnologia"
+          />
+        </div>
+
         <div className="mt-3.5 flex flex-wrap items-center justify-between gap-2 border-t border-white/[0.06] pt-3 text-xs">
           <span className="font-mono text-slate-400 tabular-nums" aria-live="polite">
             Exibindo <span className="font-semibold text-white">{filteredEntries.length}</span> de{' '}
             <span className="text-slate-300">{entries.length}</span> registros
             {selectedCategory !== 'Todos' ? ` em ${selectedCategory}` : ''}
+            {selectedTech ? ` com ${selectedTech}` : ''}
             {normalizedQuery ? ` para "${query.trim()}"` : ''}
           </span>
 
@@ -188,7 +213,8 @@ export function DevlogSection({ entries }: DevlogSectionProps) {
                 ) : (
                   'essa combinação'
                 )}
-                {selectedCategory !== 'Todos' ? ` na categoria ${selectedCategory}` : ''}.
+                {selectedCategory !== 'Todos' ? ` na categoria ${selectedCategory}` : ''}
+                {selectedTech ? ` com tecnologia ${selectedTech}` : ''}.
               </p>
               <button
                 type="button"

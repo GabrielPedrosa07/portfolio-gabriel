@@ -126,16 +126,18 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
     summary:
       'Coleção pública de ferramentas pequenas e bem testadas em Python e Node.js focadas em integração de APIs, validação de contratos JSON em webhooks (padrões comuns em delivery e marketplaces) e automações assistidas por agentes de IA.',
     highlights: [
+      'HMAC Webhook Verifier em Python 3.13 (stdlib) com inspetor web HTML/JS, HMAC-SHA256 sobre bytes brutos, janela ±300s, ReplayCache (409) e rotação de chaves sem downtime.',
       'Agent Safety Guard em Python 3.13 (stdlib) com console web HTML/JS, dry-run obrigatório, isolamento em git worktree e aprovação HITL (200/422/403).',
       'Webhook Idempotency Lab em Node.js 22 (zero dependências) com Idempotency-Key, hash SHA-256 canônico, bloqueio 422 PAYLOAD_MISMATCH e RetryQueue com backoff exponencial + DLQ.',
       'Pre-Commit Reviewer em Python 3.13 (stdlib) com workbench HTML/JS para inspecionar git diff --staged, detectar credenciais hardcoded, logs esquecidos e falta de testes.',
       'Webhook Contract Studio em Python 3.13 validando payloads aninhados, tipagem estrita e versionamento de APIs.',
       'Suítes unitárias nativas (unittest em Python e node --test em Node.js) cobrindo casos de borda reais sem depender de pacotes externos.',
     ],
-    stack: ['Python 3.13', 'Node.js 22', 'JSON Schemas', 'Webhooks', 'Idempotency & DLQ', 'Agent Guardrails'],
+    stack: ['Python 3.13', 'Node.js 22', 'HMAC-SHA256', 'JSON Schemas', 'Webhooks', 'Idempotency & DLQ', 'Agent Guardrails'],
     repoUrl: 'https://github.com/GabrielPedrosa07/ai-dev-workflows',
     repoLabel: 'Explorar workflows',
     screenshots: [
+      { src: './images/hmac-webhook-verifier.png', caption: 'HMAC Webhook Verifier — inspetor HMAC-SHA256 em bytes brutos, janela ±300s, ReplayCache 409 e rotação de chaves' },
       { src: './images/agent-safety-guard.png', caption: 'Agent Safety Guard — Console web com dry-run diff, isolamento git worktree, policy.json e aprovação HITL' },
       { src: './images/webhook-idempotency-lab.png', caption: 'Webhook Idempotency Lab — workbench Node.js com SHA-256, replay 200/422 e Dead-Letter Queue' },
       { src: './images/pre-commit-reviewer.png', caption: 'Pre-Commit Reviewer — inspeção local de git diff --staged com checklist e risk score' },
@@ -170,6 +172,16 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
 ]
 
 export const DEVLOG_ENTRIES: DevlogEntry[] = [
+  {
+    date: '2027-01-01',
+    project: 'AI Dev Workflows',
+    category: 'APIs & Automação',
+    title: 'HMAC Webhook Verifier — validação HMAC-SHA256, ReplayCache e rotação de chaves',
+    summary:
+      'Laboratório em Python 3.13 (stdlib) com inspetor visual interativo (POST /webhooks/verify): assinatura HMAC-SHA256 calculada sobre raw_body antes do parse JSON, comparação em tempo constante via hmac.compare_digest, janela de timestamp ±300s (401), ReplayCache por X-Delivery-Id (409), rotação de segredos active/previous sem downtime e suíte unitária (9/9 testes com unittest).',
+    linkUrl: 'https://github.com/GabrielPedrosa07/ai-dev-workflows/tree/main/hmac-webhook-verifier',
+    linkLabel: 'Ver código',
+  },
   {
     date: '2026-12-31',
     project: 'J.A.R.V.I.S Desktop',

@@ -6,6 +6,8 @@ import { useDialogFocusTrap } from '../hooks/useDialogFocusTrap'
 
 interface ProjectModalProps {
   project: PortfolioProject | null
+  selectedTech?: string | null
+  onSelectTech?: (tech: string) => void
   onClose: () => void
 }
 
@@ -18,7 +20,12 @@ const IMAGE_TRANSITION = {
  * Case study modal with an interactive lightbox gallery, keyboard arrow navigation,
  * and clickable thumbnail strip.
  */
-export function ProjectModal({ project, onClose }: ProjectModalProps) {
+export function ProjectModal({
+  project,
+  selectedTech,
+  onSelectTech,
+  onClose,
+}: ProjectModalProps) {
   const [activeShotIndex, setActiveShotIndex] = useState(0)
   const [direction, setDirection] = useState<1 | -1>(1)
   const dialogRef = useRef<HTMLDivElement>(null)
@@ -246,14 +253,35 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
 
             <div className="mt-6 flex flex-wrap items-center justify-between gap-4 border-t border-white/[0.08] pt-5">
               <div className="flex flex-wrap gap-1.5">
-                {project.stack.map((tech) => (
-                  <span
-                    key={tech}
-                    className="rounded-lg border border-white/10 bg-white/[0.04] px-2.5 py-1 font-mono text-xs text-slate-200"
-                  >
-                    {tech}
-                  </span>
-                ))}
+                {project.stack.map((tech) => {
+                  const isActiveTech = selectedTech?.toLowerCase() === tech.toLowerCase()
+                  return onSelectTech ? (
+                    <button
+                      key={tech}
+                      type="button"
+                      aria-pressed={isActiveTech}
+                      title="Filtrar projetos e diário por esta tecnologia"
+                      onClick={() => {
+                        onSelectTech(tech)
+                        onClose()
+                      }}
+                      className={`rounded-lg border px-2.5 py-1 font-mono text-xs transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400/70 ${
+                        isActiveTech
+                          ? 'border-cyan-400/75 bg-cyan-400/15 text-cyan-200'
+                          : 'border-white/10 bg-white/[0.04] text-slate-200 hover:border-cyan-400/45 hover:text-white'
+                      }`}
+                    >
+                      {tech}
+                    </button>
+                  ) : (
+                    <span
+                      key={tech}
+                      className="rounded-lg border border-white/10 bg-white/[0.04] px-2.5 py-1 font-mono text-xs text-slate-200"
+                    >
+                      {tech}
+                    </span>
+                  )
+                })}
               </div>
               <a
                 href={project.repoUrl}
